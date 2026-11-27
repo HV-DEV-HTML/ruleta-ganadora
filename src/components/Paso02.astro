@@ -616,16 +616,15 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
           fieldPhone.appendChild(option);
         });
 
-        // Seleccionar el primer servicio por defecto
-        /*if (user.services.length > 0) {
+        // Servicio único: se selecciona y el select queda deshabilitado
+        if (user.services.length === 1) {
           fieldPhone.value = user.services[0].id;
-          // Verificar si la opción seleccionada tiene "+" y mostrar/ocultar campos
           setTimeout(() => {
             handlePhoneChange();
           }, 100);
-        }*/
+        }
       }
-      fieldPhone.disabled = false;
+      fieldPhone.disabled = user.services?.length === 1;
 
       if (validator) {
         validator.revalidateField("#name");
@@ -1172,7 +1171,8 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
       .onSuccess(async (event) => {
         event.preventDefault();
         const dataForm = new FormData(form);
-        const fieldPhoneIDForm = dataForm.get("phone") as string;
+        // Un select disabled no se incluye en FormData: leer el valor directo
+        const fieldPhoneIDForm = fieldPhone.value;
         const fieldPhoneNameForm =
           fieldPhone.options[fieldPhone.selectedIndex].text;
         const fieldEmailForm = realEmailValue;
