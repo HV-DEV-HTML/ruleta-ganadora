@@ -93,7 +93,7 @@ import Button from "@UI/Button.astro"
         // Aquí puedes agregar la lógica para validar el código con el backend
         togglePreloadAnimation(true);
         try {
-          const verifyCodeResponse = await verifyCode(user.email, code);
+          const verifyCodeResponse = await verifyCode(code, { email: user.email, docNumber: user.docNumber });
           const { verified, message, status } = verifyCodeResponse || {};
           if (verified) {
             document.querySelectorAll(".section_hidden").forEach(section => section.classList.add("hidden"));

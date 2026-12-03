@@ -166,9 +166,12 @@ export async function registerUser({
   serviceId,
   docType,
   docNumber,
+  departmentId,
   provinceId,
   telefono = "",
-  deviceInfo
+  deviceInfo,
+  acceptsTerms,
+  acceptsMarketing
 }) {
   try {
     const bodyData = {
@@ -178,8 +181,11 @@ export async function registerUser({
       telefono: telefono || "", // siempre string
       docType,
       docNumber,
+      departmentId,
       provinceId,
-      deviceInfo
+      deviceInfo,
+      acceptsTerms: acceptsTerms === true,
+      acceptsMarketing: acceptsMarketing === true
     };
 
     // console.log("=== DATOS QUE SE ENVIAN DESDE registerUser ===");
@@ -212,7 +218,7 @@ export async function registerUser({
 
 
 
-export async function verifyCode(code) {
+export async function verifyCode(code, { email, docNumber } = {}) {
   try {
     const response = await fetch(`${URL_API}/Auth/verify`, {
       method: 'POST',
@@ -222,6 +228,8 @@ export async function verifyCode(code) {
       },
       body: JSON.stringify({
         code,
+        email,
+        docNumber,
       })
     });
     // La API puede devolver 400 con un cuerpo útil (verified, message, token, etc.)
@@ -406,3 +414,50 @@ export async function getDeviceInfo() {
   }
 }
 
+
+
+/**
+ * Reenvía el código de verificación al correo registrado.
+ * 200 -> { message }, 400/502 -> { message } (se devuelve el cuerpo con ok:false).
+ */
+export async function resendCode(email) {
+  try {
+    const response = await fetch(`${URL_API}/Auth/resend-code`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email })
+    });
+    const data = await response.json().catch(() => ({}));
+    return { ok: response.ok, status: response.status, message: data?.message || '' };
+  } catch (error) {
+    console.error('Error en resendCode:', error);
+    throw error;
+  }
+}
+
+/**
+ * Valida el token del enlace del correo (?code=<valor>).
+ * Un 400 devuelve el cuerpo para que el front muestre el mensaje.
+ */
+export async function validateToken(token) {
+  try {
+    const response = await fetch(`${URL_API}/Auth/validate-token`, {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token })
+    });
+    const data = await response.json().catch(() => null);
+    if (response.status === 400) {
+      return data || { verified: false, message: 'Código inválido' };
+    }
+    if (!response.ok) {
+      throw new Error(`Error validateToken (${response.status}): ${data ? JSON.stringify(data) : ''}`);
+    }
+    return data;
+  } catch (error) {
+    console.error('Error en validateToken:', error);
+    throw error;
+  }
+}

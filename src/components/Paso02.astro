@@ -344,6 +344,8 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
   import {
     preCheck,
     registerUser,
+    resendCode,
+    validateToken,
     validUserEnabled,
     verifyCode,
     getDepartament,
@@ -1205,9 +1207,12 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
             serviceId: fieldPhoneIDForm,
             docType,
             docNumber: fielDNIForm,
+            departmentId: fieldDepartament.value,
             provinceId: fieldProvinceForm,
             telefono: telefonoAdicional,
-            deviceInfo
+            deviceInfo,
+            acceptsTerms: dataForm.get("terms") !== null,
+            acceptsMarketing: dataForm.get("comunicacion") !== null,
           });
           //console.log('registerUserResponse:', registerUserResponse);
 
@@ -1225,7 +1230,7 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
               },
             });
             // ✅ Si canPlay=true, el usuario ya está validado y puede jugar inmediatamente
-            if (registerUserResponse?.canPlay === true &&registerUserResponse?.token) {
+            if (registerUserResponse?.canPlay === true) {
               console.log("✅ Usuario ya validado - Auto-login activado");
 
               // Guardar token si el backend lo envía
@@ -1287,9 +1292,8 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
               } else {
                 togglePreloadAnimation(false);
                 showCustomModal({
-                  title:
-                    "Lo sentimos, no puedes participar en estos momentos 👇",
-                  html: `<p>${reason}</p>`,
+                  title: "¡Ya giraste la ruleta!",
+                  html: `<p>Recuerda que solo es un intento por persona</br>Gracias por participar.</p>`,
                   iconSrc: icon_no_cumple.src,
                   confirmButtonText: "Entendido",
                   showCloseButton: false,
@@ -1314,6 +1318,42 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
                 fieldProvinceForm,
               );
               togglePreloadAnimation(false);
+              if (registerUserResponse?.emailSent === false) {
+                const emailToResend = fieldEmail2Form;
+                showCustomModal({
+                  title: "Tu registro quedó guardado",
+                  html: `<p>${registerUserResponse?.message || "Tu registro quedó guardado, pero no pudimos enviarte el correo de verificación. Intenta reenviar el código."}</p>`,
+                  iconSrc: icon_no_cumple.src,
+                  confirmButtonText: "Reenviar código",
+                  showCloseButton: true,
+                  onConfirm: async () => {
+                    togglePreloadAnimation(true);
+                    try {
+                      const resend = await resendCode(emailToResend);
+                      showCustomModal({
+                        title: resend.ok ? "Código reenviado" : "No pudimos reenviar el código",
+                        html: `<p>${resend.message || ""}</p>`,
+                        iconSrc: icon_no_cumple.src,
+                        confirmButtonText: "Entendido",
+                        showCloseButton: false,
+                      });
+                    } catch (e) {
+                      showCustomModal({
+                        title: "No pudimos reenviar el código",
+                        html: "<p>Intenta nuevamente en unos minutos.</p>",
+                        iconSrc: icon_no_cumple.src,
+                        confirmButtonText: "Entendido",
+                        showCloseButton: false,
+                      });
+                    } finally {
+                      togglePreloadAnimation(false);
+                    }
+                  },
+                });
+                submitBtn.disabled = false;
+                resetForm();
+                return;
+              }
               showCustomModal({
                 title: "¡Ya casi terminamos!",
                 html: `<p>Te hemos enviado un correo para validar tu cuenta.<br><span class="font-amx-bold">Revisa tu bandeja de entrada o spam.</span></p>`,
@@ -1443,8 +1483,16 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
     if (getParameter) {
       togglePreloadAnimation(true);
       try {
-        const verifyCodeResponse = await verifyCode(getParameter,);
-        const { verified, message, services, userId, provinceId } = verifyCodeResponse || {};
+        const verifyCodeResponse = await validateToken(getParameter);
+        if (verifyCodeResponse?.token) {
+          localStorage.setItem("authToken", verifyCodeResponse.token);
+        }
+        // Soporta la forma plana (verified/userId/services) y la anidada (success/user)
+        const { message } = verifyCodeResponse || {};
+        const verified = verifyCodeResponse?.verified ?? verifyCodeResponse?.success;
+        const services = verifyCodeResponse?.services ?? verifyCodeResponse?.user?.services;
+        const userId = verifyCodeResponse?.userId ?? verifyCodeResponse?.user?.id;
+        const provinceId = verifyCodeResponse?.provinceId ?? verifyCodeResponse?.user?.provinceId;
         const { id: servicesId, product, fullClaro, detallePlay } = services?.[0] || {};
         const verifyMockup = true;
         if (verified) {
