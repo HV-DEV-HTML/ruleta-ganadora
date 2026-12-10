@@ -1,7 +1,8 @@
 ---
+// Wheel art WITHOUT the arrow (Figma "ruleta 4"); the arrow is its own asset.
 import ruleta_art from "@/assets/images/ruleta/ruleta-wheel.webp";
-// Same art with the pointer tip painted out, so the rotating disc has no arrow.
-import ruleta_disc from "@/assets/images/ruleta/ruleta-disc.webp";
+// Pointer arrow (Figma "Flechas"), a separate layer that overhangs the rim.
+import ruleta_pointer from "@/assets/images/ruleta/ruleta-pointer.webp";
 import glow_disc from "@/assets/images/ruleta/glow-disc.svg";
 import glow_ring from "@/assets/images/ruleta/glow-ring.svg";
 import glow_ellipse from "@/assets/images/ruleta/glow-ellipse.svg";
@@ -67,7 +68,7 @@ const slots = [
         <img src={glow_disc.src} alt="" aria-hidden="true" class="ruleta-glow ruleta-glow--disc" />
         <img src={glow_ring.src} alt="" aria-hidden="true" class="ruleta-glow ruleta-glow--ring" />
         <div class="ruleta transition-opacity duration-300">
-          <img src={ruleta_disc.src} alt="" class="ruleta-art ruleta-art--disc" />
+          <img src={ruleta_art.src} alt="" class="ruleta-art ruleta-art--disc" />
           {
             slots.map((s, i) => (
               <div
@@ -93,7 +94,7 @@ const slots = [
         </div>
         <img src={ruleta_art.src} alt="" class="ruleta-art ruleta-art--rim" />
         <img src={ruleta_art.src} alt="" class="ruleta-art ruleta-art--glow" />
-        <img src={ruleta_art.src} alt="" class="ruleta-art ruleta-art--pointer" />
+        <img src={ruleta_pointer.src} alt="" class="ruleta-pointer" />
         <img src={ruleta_art.src} alt="" class="ruleta-art ruleta-art--hub" />
         <div class="isotipo_claro">
           <svg
@@ -200,13 +201,13 @@ const slots = [
     .ruleta-stage {
       position: relative;
       width: var(--W);
-      aspect-ratio: 1340 / 1362;
-      margin: 50px auto 0;
+      aspect-ratio: 1340 / 1361;
+      margin: 90px auto 0;
       /* Geometry of the art (calibrated against ruleta-wheel.webp). */
-      --cx: calc(var(--u) * 50.3);
-      --cy: calc(var(--u) * 51.12);
-      --disc-r: calc(var(--u) * 39.7);
-      --hub-r: calc(var(--u) * 14.6);
+      --cx: calc(var(--u) * 49.7);
+      --cy: calc(var(--u) * 50.5);
+      --disc-r: calc(var(--u) * 38.2);
+      --hub-r: calc(var(--u) * 13.6);
       --disc-edge: calc(var(--u) * 0.5);
     }
 
@@ -259,10 +260,9 @@ const slots = [
       left: calc(var(--disc-r) - var(--cx));
       top: calc(var(--disc-r) - var(--cy));
     }
-    /* Fixed layers cut out of the same art: rim, pointer and hub. */
+    /* Fixed layers cut out of the same art: rim, glow and hub. */
     .ruleta-art--rim,
     .ruleta-art--glow,
-    .ruleta-art--pointer,
     .ruleta-art--hub {
       left: 0;
       top: 0;
@@ -288,26 +288,23 @@ const slots = [
       filter: blur(6.834px);
       mix-blend-mode: overlay;
     }
-    /* Crisp arrow tip that reaches inside the disc. The rotating disc art has the
-       tip painted out (ruleta-disc.webp), so this fixed copy is the only tip; it is
-       clipped to the arrow head so no baked shadow or glow lands on the prizes. */
-    .ruleta-art--pointer {
-      z-index: 3;
-      -webkit-mask-image: radial-gradient(
-        circle at var(--cx) var(--cy),
-        #000 var(--disc-r),
-        transparent calc(var(--disc-r) + var(--disc-edge) * 0.3)
-      );
-      mask-image: radial-gradient(
-        circle at var(--cx) var(--cy),
-        #000 var(--disc-r),
-        transparent calc(var(--disc-r) + var(--disc-edge) * 0.3)
-      );
-      clip-path: polygon(45.3% 10.5%, 55.1% 10.5%, 50.2% 15.95%);
-    }
     .ruleta-art--hub {
       z-index: 3;
       clip-path: circle(var(--hub-r) at var(--cx) var(--cy));
+    }
+    /* Pointer arrow: its own asset (Figma "Flechas", 167x153 on a 670-wide wheel
+       frame), placed where the design puts it. It overhangs the rim and sits above
+       every other layer, so no masks or clip-paths are needed. */
+    .ruleta-pointer {
+      position: absolute;
+      z-index: 4;
+      left: calc(var(--u) * 37.97);
+      top: calc(var(--u) * -7.73);
+      width: calc(var(--u) * 24.93);
+      max-width: none;
+      height: auto;
+      pointer-events: none;
+      user-select: none;
     }
 
     .isotipo_claro {
@@ -321,7 +318,7 @@ const slots = [
       pointer-events: none;
     }
 
-    /* Image boxes keep r + ph / 2 under ~35 (the arrow tip sits at r ~ 35.4), so a
+    /* Image boxes keep r + ph / 2 under ~35 (the arrow tip sits at r ~ 37.6), so a
        prize resting under the pointer is never touched by it. Slightly tighter
        than the Figma boxes on purpose. */
     /* Prize slots: a 0x0 box at the wheel centre rotated 60deg * index; children
@@ -524,15 +521,17 @@ const slots = [
   }
 
 
+  /* The arrow overhangs the stage by 7.73u, so the top margin must scale with it
+     or the arrow runs into the button on narrow screens. */
   @media (max-width: 660px) {
     section.ruletaGanadora .ruleta-stage {
-      margin-top: 30px;
+      margin-top: calc(var(--u) * 7.73 + 24px);
     }
   }
 
   @media (max-width: 500px) {
     section.ruletaGanadora .ruleta-stage {
-      margin-top: 20px;
+      margin-top: calc(var(--u) * 7.73 + 20px);
     }
 
     section.ruletaGanadora .contentRuleta {
