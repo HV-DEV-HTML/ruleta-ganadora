@@ -513,6 +513,11 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
               validator: (value) => /^\d+$/.test(value),
               errorMessage: "Solo se permiten números.",
             },
+            {
+              // Celular peruano: 9 dígitos y empieza con 9
+              validator: (value) => /^9\d{8}$/.test(value),
+              errorMessage: "Ingresa un número de celular válido (empieza con 9).",
+            },
           ]);
 
           // Revalidar el campo teléfono
@@ -618,15 +623,14 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
           fieldPhone.appendChild(option);
         });
 
-        // Servicio único: se selecciona y el select queda deshabilitado
-        if (user.services.length === 1) {
-          fieldPhone.value = user.services[0].id;
-          setTimeout(() => {
-            handlePhoneChange();
-          }, 100);
-        }
+        // Siempre se pre-selecciona el primer servicio
+        fieldPhone.value = user.services[0].id;
+        setTimeout(() => {
+          handlePhoneChange();
+        }, 100);
       }
-      fieldPhone.disabled = user.services?.length === 1;
+      // Con servicio pre-seleccionado el select queda bloqueado
+      fieldPhone.disabled = (user.services?.length ?? 0) > 0;
 
       if (validator) {
         validator.revalidateField("#name");
