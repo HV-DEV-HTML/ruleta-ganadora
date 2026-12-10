@@ -18,7 +18,7 @@ import bg_desktop from "@/assets/images/banner_desktop.webp";
 // `slot` is the stable key used by the hydration script; `nombre` is only the
 // initial value of data-nombre (the API name overwrites it later).
 const slots = [
-  { slot: "bonos", nombre: "Bonos", label: "Bonos", img: prize_gift },
+  { slot: "bonos", nombre: "Bonos Adicionales", label: "Bonos Adicionales", img: prize_gift },
   { slot: "vales", nombre: "Vales general", label: "Vales", img: prize_vales },
   {
     slot: "combo2",
@@ -27,7 +27,7 @@ const slots = [
     img: prize_combo2,
     stock: "0",
   },
-  { slot: "bonos", nombre: "Bonos", label: "Bonos", img: prize_gift },
+  { slot: "bonos", nombre: "Bonos Adicionales", label: "Bonos Adicionales", img: prize_gift },
   { slot: "equipos", nombre: "Equipos", label: "Equipos y accesorios", img: prize_equipos },
   { slot: "combo1", nombre: "Accesorios", label: "Combo 1", img: prize_combo1 },
 ];
@@ -390,8 +390,9 @@ const slots = [
         --ph: 26.72;
         --lr: 31;
         --lf: 3.49;
+        /* Wide enough for "ADICIONALES" on one line, so each line stays centred. */
         .item__label {
-          max-width: calc(var(--u) * 16);
+          max-width: calc(var(--u) * 24);
         }
       }
       &[data-slot="vales"] {
@@ -439,11 +440,16 @@ const slots = [
       color: #fff;
       text-align: center;
       font-family: Roboto;
-      font-size: 14px;
       font-style: normal;
       font-weight: 400;
       line-height: normal;
     }
+  }
+
+  /* Always 14px: more specific than the per-breakpoint `section.ruletaGanadora p`
+     font-size rules below, which would otherwise win (28px on iPad, etc.). */
+  section.ruletaGanadora p.legal {
+    font-size: 14px;
   }
 
   .modalPremio {
@@ -549,10 +555,6 @@ const slots = [
       font-size: 16px;
       width: 160px;
       height: 41px;
-    }
-
-    section.ruletaGanadora .legal {
-      font-size: 12px;
     }
   }
 </style>
@@ -982,7 +984,7 @@ const slots = [
         }
         const findType = (name: string) =>
           dataProducts.find((product) => product.prizeTypeName === name);
-        const bonosResponse = findType("Bonos");
+        const bonosResponse = findType("Bonos Adicionales");
         const equiposYAccesoriosResponse = findType("Equipos y accesorios");
         const valesResponse = findType("Vales");
         const combosResponse = findType("Combos");

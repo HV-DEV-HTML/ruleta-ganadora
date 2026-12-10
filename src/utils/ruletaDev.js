@@ -47,7 +47,7 @@ const type = (prizeTypeId, prizeTypeName, imageUrl, hasStock = true, subtypes = 
 });
 
 const base = (img = {}) => [
-  type(10, "Bonos", img.bonos ?? abs(gift)),
+  type(10, "Bonos Adicionales", img.bonos ?? abs(gift)),
   type(11, "Equipos y accesorios", img.equipos ?? abs(equipos)),
   type(12, "Combos", img.combos ?? abs(combo1), true, [
     sub(8, "Combo 1", img.combo1 ?? abs(combo1)),
@@ -62,7 +62,7 @@ const setStock = (products, keys) => {
   const off = new Set(keys);
   return products.map((p) => {
     const copy = { ...p };
-    if (p.prizeTypeName === "Bonos" && off.has("bonos")) copy.hasStock = false;
+    if (p.prizeTypeName === "Bonos Adicionales" && off.has("bonos")) copy.hasStock = false;
     if (p.prizeTypeName === "Vales" && off.has("vales")) copy.hasStock = false;
     if (p.prizeTypeName === "Equipos y accesorios" && off.has("equipos")) copy.hasStock = false;
     if (p.prizeTypeName === "Combos") {
