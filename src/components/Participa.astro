@@ -5,6 +5,7 @@ import paso_02 from "@/assets/images/participa/paso_02.webp";
 import paso_03 from "@/assets/images/participa/paso_03.webp";
 import paso_04 from "@/assets/images/participa/paso_04.webp";
 import linea from "@/assets/icons/participa/linea.svg";
+import linea_ipad from "@/assets/icons/participa/linea_ipad.svg";
 import trazo_mini from "@/assets/icons/participa/trazo_mini.svg";
 import destello_24 from "@/assets/icons/participa/destello_24.svg";
 import destello_26 from "@/assets/icons/participa/destello_26.svg";
@@ -56,11 +57,11 @@ const steps = [
 ---
 
 <section
-  class="relative bg-transparent text-white secparticipa overflow-x-clip pt-14 md:pt-18 xl:pt-94 2xl:pt-68"
+  class="relative bg-transparent text-white secparticipa overflow-x-clip pt-14 md:pt-18 lg:pt-80 xl:pt-94 2xl:pt-68"
 >
   <div class="container px-4 md:px-6 xl:px-0">
     <h2
-      class="relative z-10 text-center font-amx-bold text-[24px] leading-[42px] md:text-[32px] xl:text-[50px] xl:leading-none pb-4 md:pb-10 xl:pb-[54px]"
+      class="relative z-10 text-center font-amx-bold text-[24px] leading-[42px] md:text-[32px] lg:leading-none xl:text-[50px] pb-4 md:pb-6 xl:pb-[54px]"
     >
       ¿Cómo participar del sorteo?
     </h2>
@@ -72,10 +73,18 @@ const steps = [
           <img class="d-line d-line--mobile" src={linea.src} alt="" width="1704" height="221" />
         </div>
         <!-- Tablet and small laptop -->
-        <div class="hidden md:block xl:hidden">
+        <div class="hidden md:block lg:hidden">
           <img class="d-line d-line--tablet" src={linea.src} alt="" width="1704" height="221" />
           <img class="d-star d-star--tablet-1" src={destello_34_tablet.src} alt="" width="34" height="34" />
           <img class="d-star d-star--tablet-2" src={trazo_mini.src} alt="" width="28" height="28" />
+        </div>
+        <!-- iPad Pro (1024px - 1279px): four cards in a row -->
+        <div class="hidden lg:block xl:hidden">
+          <img class="d-line d-line--ipad" src={linea_ipad.src} alt="" width="956" height="142" />
+          <img class="d-star d-star--ipad-1" src={destello_24.src} alt="" width="24" height="24" />
+          <img class="d-star d-star--ipad-2" src={destello_26.src} alt="" width="26" height="26" />
+          <img class="d-star d-star--ipad-3" src={trazo_mini.src} alt="" width="28" height="28" />
+          <img class="d-star d-star--ipad-4" src={destello_34.src} alt="" width="34" height="34" />
         </div>
         <!-- Desktop -->
         <div class="hidden xl:block">
@@ -177,7 +186,7 @@ const steps = [
         </div>
       </div>
 
-      <div class="participa-nav xl:hidden">
+      <div class="participa-nav lg:hidden">
         <button type="button" class="participa-prev" aria-label="Paso anterior">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -470,6 +479,31 @@ const steps = [
     top: 633px;
     width: 28px;
   }
+  .d-line--ipad {
+    width: 956px;
+    left: 21px;
+    top: 56px;
+  }
+  .d-star--ipad-1 {
+    left: 239px;
+    top: -80px;
+    width: 24px;
+  }
+  .d-star--ipad-2 {
+    left: 870px;
+    top: -24px;
+    width: 26px;
+  }
+  .d-star--ipad-3 {
+    left: 76px;
+    top: 505px;
+    width: 28px;
+  }
+  .d-star--ipad-4 {
+    left: 862px;
+    top: 505px;
+    width: 34px;
+  }
   .d-line--desktop {
     width: calc(1704 * var(--u));
     left: calc(-124.5 * var(--u));
@@ -724,8 +758,8 @@ const steps = [
     }
   }
 
-  /* Desktop: slider disabled, four staggered columns */
-  @media (min-width: 1280px) {
+  /* iPad Pro and up: slider disabled, four columns */
+  @media (min-width: 1024px) {
     .swiperParticipa {
       overflow: visible;
     }
@@ -738,6 +772,58 @@ const steps = [
     .swiperParticipa .swiper-slide {
       width: auto !important;
       margin: 0 !important;
+    }
+  }
+
+  /* iPad Pro (1024px - 1279px): four aligned columns, sizes from Figma */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .swiper-slide:nth-child(even) .body {
+      margin-top: 0;
+    }
+    .swiperParticipa .swiper-wrapper {
+      width: 908px;
+      margin-left: 63px;
+      column-gap: 0;
+    }
+    .step {
+      width: 219px;
+    }
+    /* Same media height in every card so the titles line up (photos stay centered) */
+    .media {
+      height: calc(330 * var(--k));
+    }
+    .step[data-shape="circle"] {
+      --by: 16;
+    }
+    .step[data-shape="pill"] {
+      --by: -17;
+    }
+    .swiper-slide:nth-child(1) .text {
+      width: 202px;
+    }
+    .swiper-slide:nth-child(2) .text {
+      width: 199px;
+    }
+    .swiper-slide:nth-child(3) .text {
+      width: 187px;
+    }
+    .swiper-slide:nth-child(4) .text {
+      width: 152px;
+    }
+    .badge {
+      width: 62.7px;
+      height: 62.7px;
+      border-width: 4.125px;
+      font-size: 23.1px;
+    }
+    .text h3 {
+      font-size: 20px;
+    }
+    .text .desc {
+      font-size: 16px;
+    }
+    .note {
+      font-size: 14px;
     }
   }
 
@@ -759,8 +845,8 @@ const steps = [
 <script>
   import Swiper from "swiper/bundle";
 
-  // Slider only below the desktop breakpoint; desktop shows the 4-card layout
-  const desktopQuery = window.matchMedia("(min-width: 1280px)");
+  // Slider only below 1024px; from there on the 4-card layout is shown
+  const desktopQuery = window.matchMedia("(min-width: 1024px)");
   let swiperParticipa: Swiper | undefined;
 
   const syncSlider = () => {
