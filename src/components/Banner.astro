@@ -20,11 +20,11 @@ import Icon08 from "./Banner/Icon08.astro";
 ---
 
 <section
-  class="p-0 relative banner_sorteo section_hidden bg-transparent h-[1100px] md:h-[1150px] lg:h-[950px] xl:h-[740px] 2xl:h-[900px]"
+  class="p-0 relative banner_sorteo section_hidden bg-transparent h-[1100px] md:h-[1150px] lg:h-[740px] 2xl:h-[900px]"
   data-current-step="2"
 >
   <picture class="bg-claro">
-    <source srcset={bg_desktop.src} media="(min-width: 1280px)" />
+    <source srcset={bg_desktop.src} media="(min-width: 1024px)" />
     <source srcset={bg_tablet.src} media="(min-width: 768px)" />
     <img
       style="    width: 100%;
@@ -67,14 +67,14 @@ import Icon08 from "./Banner/Icon08.astro";
   </button>
   <div class="w-full h-full absolute top-0 left-0">
     <div
-      class="flex flex-col items-center mx-auto md:max-w-[620px] xl:max-w-[1180px] 2xl:max-w-[1490px] max-h-[360px] md:max-h-[500px] lg:max-h-[560px] xl:max-h-[413px] h-full px-4 mt-16 2xl:mt-20 relative"
+      class="flex flex-col items-center mx-auto md:max-w-[620px] lg:max-w-[1000px] xl:max-w-[1180px] 2xl:max-w-[1490px] max-h-[360px] md:max-h-[500px] lg:max-h-[350px] xl:max-h-[413px] h-full px-4 mt-16 2xl:mt-20 relative"
     >
       <div class="w-full h-full bg-transparent relative">
         <picture>
           <source
             srcset={bg_content_desktop.src}
             type="image/webp"
-            media="(min-width: 1280px)"
+            media="(min-width: 1024px)"
           />
           <img
             class="w-full h-full object-cover absolute top-0 left-0 z-0 rounded-4xl overflow-hidden"
