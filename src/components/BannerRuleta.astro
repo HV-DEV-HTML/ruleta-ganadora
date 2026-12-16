@@ -1,0 +1,408 @@
+---
+import FormRegistro from "@components/FormRegistro.astro";
+import cielo_d from "@/assets/images/banner/cielo_d.webp";
+import cielo_t from "@/assets/images/banner/cielo_t.webp";
+import cielo_m from "@/assets/images/banner/cielo_m.webp";
+import mano_izq_d from "@/assets/images/banner/mano_izq_d.webp";
+import mano_izq_t from "@/assets/images/banner/mano_izq_t.webp";
+import mano_izq_m from "@/assets/images/banner/mano_izq_m.webp";
+import mano_der_d from "@/assets/images/banner/mano_der_d.webp";
+import mano_der_t from "@/assets/images/banner/mano_der_t.webp";
+import mano_der_m from "@/assets/images/banner/mano_der_m.webp";
+import ruleta from "@/assets/images/banner/ruleta.webp";
+import brillo from "@/assets/images/banner/brillo.webp";
+import e34 from "@/assets/images/banner/e34.webp";
+import e35 from "@/assets/images/banner/e35.webp";
+import e36 from "@/assets/images/banner/e36.webp";
+import e37 from "@/assets/images/banner/e37.webp";
+import e38 from "@/assets/images/banner/e38.webp";
+import e39 from "@/assets/images/banner/e39.webp";
+import halo from "@/assets/icons/banner/halo.svg";
+
+/*
+  Every layer is [centerX, centerY, width, height, rotation] in Figma design px,
+  measured from the top-left of the banner frame (360px mobile, 768px tablet,
+  1280px desktop). Width/height are the unrotated size of the box.
+*/
+type Box = [number, number, number, number, number];
+type Layer = { m: Box; t: Box; d: Box };
+
+const layers: Record<string, Layer> = {
+  pill: { m: [185.6, 40.55, 156.44, 12.64, 0], t: [387.44, 58.29, 307.04, 24.81, 0], d: [381.56, 49.54, 352.44, 28.48, 0] },
+  halo: { m: [183.96, 157.67, 193.41, 200.46, 0], t: [384.19, 288.15, 379.59, 393.42, 0], d: [377.83, 313.4, 435.72, 451.59, 0] },
+  ruleta: { m: [185.82, 154.84, 159.22, 168.4, 0], t: [387.86, 282.59, 312.48, 330.5, 0], d: [382.04, 307.01, 358.69, 379.37, 0] },
+  brillo: { m: [185.82, 155.84, 159.22, 166.39, 0], t: [387.86, 284.57, 312.48, 326.56, 0], d: [382.04, 309.28, 358.69, 374.85, 0] },
+  manoDer: { m: [290, 229, 140, 169.33, 0], t: [618.25, 442.75, 299.5, 328.5, 0], d: [784, 411.75, 634, 268.5, 0] },
+  e36: { m: [256.28, 123.48, 80.39, 72.99, 0], t: [526.16, 221.06, 157.77, 143.25, 0], d: [540.78, 236.39, 181.1, 164.43, 0] },
+  e37: { m: [241.39, 200.37, 72.99, 78.73, 0], t: [496.93, 371.96, 143.25, 154.52, 0], d: [507.24, 409.59, 164.43, 177.36, 0] },
+  e38: { m: [152.33, 99.63, 40.03, 43.05, 0], t: [322.14, 174.23, 78.56, 84.5, 0], d: [306.6, 182.63, 90.17, 96.99, 0] },
+  e34: { m: [110.23, 134.18, 55.08, 55.94, 0], t: [239.5, 242.06, 108.1, 109.79, 0], d: [211.75, 260.48, 124.09, 126.03, 0] },
+  e39: { m: [148.1, 206.43, 45.04, 45.61, 42.39], t: [313.82, 383.86, 88.4, 89.52, 42.39], d: [290.78, 423.97, 101.47, 102.76, 31.25] },
+  e35: { m: [189.09, 218.07, 35.88, 37.21, -5.9], t: [394.26, 406.71, 70.42, 73.04, -5.9], d: [389.39, 449.49, 80.83, 83.84, -5.9] },
+  manoIzq: { m: [104.17, 245.45, 208.33, 205.33, 0], t: [216, 468.75, 432, 419.5, 0], d: [211.25, 522.75, 422.5, 495.5, 0] },
+};
+
+// Title texts: [tagCenterX, tagTop, tagFont, tagLine, titleCenterX, titleTop, titleFont, titleLine]
+const texts = {
+  m: [186.1, 35.79, 9.063, 9.872, 185.8, 49.74, 17.794, 19.383],
+  t: [388.04, 48.96, 17.787, 19.375, 387.29, 76.33, 34.924, 38.041],
+  d: [382.34, 38.83, 20.417, 22.239, 381.62, 70.26, 40.088, 43.666],
+};
+
+const boxVars = (name: string) => {
+  const l = layers[name];
+  return (["m", "t", "d"] as const)
+    .map((bp) => {
+      const [cx, cy, w, h, r] = l[bp];
+      return `--${bp}cx:${cx};--${bp}cy:${cy};--${bp}w:${w};--${bp}h:${h};--${bp}r:${r}`;
+    })
+    .join(";");
+};
+const textVars = (["m", "t", "d"] as const)
+  .map((bp) => {
+    const [tc, tt, tf, tl, hc, ht, hf, hl] = texts[bp];
+    return `--${bp}tc:${tc};--${bp}tt:${tt};--${bp}tf:${tf};--${bp}tl:${tl};--${bp}hc:${hc};--${bp}ht:${ht};--${bp}hf:${hf};--${bp}hl:${hl}`;
+  })
+  .join(";");
+---
+
+<section class="banner_sorteo section_hidden relative bg-transparent overflow-x-clip" data-current-step="2">
+  <button
+    class="absolute w-full top-3 xl:top-5 left-0 z-20 btn_back_step hidden cursor-pointer"
+    data-prev-step="1"
+  >
+    <span class="sr-only">Volver</span>
+  </button>
+
+  <!-- Sky photo (full bleed, one crop per breakpoint) -->
+  <picture class="sky" aria-hidden="true">
+    <source srcset={cielo_d.src} media="(min-width: 1024px)" />
+    <source srcset={cielo_t.src} media="(min-width: 768px)" />
+    <img src={cielo_m.src} alt="" />
+  </picture>
+
+  <div class="hero" data-step="2">
+    <div class="art" aria-hidden="false">
+
+      <picture class="ly hand" style={boxVars("manoIzq")}>
+        <source srcset={mano_izq_d.src} media="(min-width: 1024px)" />
+        <source srcset={mano_izq_t.src} media="(min-width: 768px)" />
+        <img src={mano_izq_m.src} alt="" />
+      </picture>
+
+      <div class="titles" style={textVars}>
+        <span class="pill" style={boxVars("pill")}></span>
+        <p class="tag font-amx-bold">¡Que el 2027 venga con premios!</p>
+        <h1 class="title font-amx-black">La ruleta ganadora</h1>
+      </div>
+
+      <img class="ly halo" style={boxVars("halo")} src={halo.src} alt="" />
+      <div class="ly crop ruleta" style={boxVars("ruleta")}>
+        <img src={ruleta.src} alt="" />
+      </div>
+      <div class="ly crop brillo" style={boxVars("brillo")}>
+        <img src={brillo.src} alt="" />
+      </div>
+      <picture class="ly hand" style={boxVars("manoDer")}>
+        <source srcset={mano_der_d.src} media="(min-width: 1024px)" />
+        <source srcset={mano_der_t.src} media="(min-width: 768px)" />
+        <img src={mano_der_m.src} alt="" />
+      </picture>
+      <div class="ly crop e36" style={boxVars("e36")}>
+        <img src={e36.src} alt="" />
+      </div>
+      <img class="ly e37" style={boxVars("e37")} src={e37.src} alt="" />
+      <img class="ly e38" style={boxVars("e38")} src={e38.src} alt="" />
+      <img class="ly shadow e34" style={boxVars("e34")} src={e34.src} alt="" />
+      <img class="ly shadow e39" style={boxVars("e39")} src={e39.src} alt="" />
+      <img class="ly e35" style={boxVars("e35")} src={e35.src} alt="" />
+    </div>
+
+    <div class="form-slot">
+      <FormRegistro />
+    </div>
+    <p class="legal">
+      No aplica para RUC 20 ni líneas corporativas. Vale del 24/02/26 al 15/03/26 y/o hasta agotar stock. Total de premios: 1 531 661. Max. 1 premio por línea o play Claro Hogar. Premio de celulares no disponible para prepago. También participan clientes actuales que realicen las operaciones de la promoción. Tipos de premios según plan y restricciones. Premios por plan y restricciones: <a class="underline btnTab" href="https://claro.pe/ruletaganadora">claro.pe/ruletaganadora</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .banner_sorteo {
+    padding-top: 0;
+  }
+  /* ---- Sky photo: one crop per breakpoint, full bleed ---- */
+  .sky {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    height: calc(623 * min(100vw, 768px) / 360);
+    transform: translateX(-50%);
+    z-index: 0;
+    pointer-events: none;
+    /* fade the photo into the page background so no hard seam shows above "Participa" */
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 140px), transparent);
+  }
+  .sky img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ---- Hero stage: design px * --k ---- */
+  .hero {
+    --k: calc(100cqw / 360);
+    --pad: 400;
+    container-type: inline-size;
+    position: relative;
+    z-index: 1;
+    width: min(100%, 768px);
+    margin-inline: auto;
+    padding-top: calc(var(--pad) * var(--k));
+    padding-bottom: 32px;
+  }
+  .art {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* ---- Layers ---- */
+  .ly {
+    --cx: var(--mcx);
+    --cy: var(--mcy);
+    --w: var(--mw);
+    --h: var(--mh);
+    --r: var(--mr);
+    position: absolute;
+    left: calc((var(--cx) - var(--w) / 2) * var(--k));
+    top: calc((var(--cy) - var(--h) / 2) * var(--k));
+    width: calc(var(--w) * var(--k));
+    height: calc(var(--h) * var(--k));
+    max-width: none;
+    transform: rotate(calc(var(--r) * 1deg));
+    object-fit: contain;
+  }
+  .crop {
+    overflow: hidden;
+  }
+  .crop img {
+    position: absolute;
+    max-width: none;
+    display: block;
+  }
+  .shadow {
+    filter: drop-shadow(0 calc(3.443 * var(--k)) calc(5.738 * var(--k)) rgba(0, 0, 0, 0.5));
+  }
+  .brillo {
+    mix-blend-mode: screen;
+  }
+  .brillo img {
+    opacity: 0.9;
+    height: 97.84%;
+    left: -0.06%;
+    top: 2.18%;
+    width: 100.1%;
+  }
+  .ruleta img {
+    height: 96.67%;
+    left: -3.44%;
+    top: -0.05%;
+    width: 100.1%;
+  }
+  .e36 img {
+    height: 118.52%;
+    left: 15.68%;
+    top: 0;
+    width: 68.64%;
+  }
+  .hand {
+    display: block;
+  }
+  .hand img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ---- Title ---- */
+  .titles {
+    --tc: var(--mtc);
+    --tt: var(--mtt);
+    --tf: var(--mtf);
+    --tl: var(--mtl);
+    --hc: var(--mhc);
+    --ht: var(--mht);
+    --hf: var(--mhf);
+    --hl: var(--mhl);
+  }
+  .pill {
+    --cx: var(--mcx);
+    --cy: var(--mcy);
+    --w: var(--mw);
+    --h: var(--mh);
+    position: absolute;
+    left: calc((var(--cx) - var(--w) / 2) * var(--k));
+    top: calc((var(--cy) - var(--h) / 2) * var(--k));
+    width: calc(var(--w) * var(--k));
+    height: calc(var(--h) * var(--k));
+    border-radius: 999px;
+    background: #da291c;
+  }
+  .tag,
+  .title {
+    position: absolute;
+    transform: translateX(-50%);
+    color: #fff;
+    text-align: center;
+    text-transform: uppercase;
+    font-style: italic;
+    white-space: nowrap;
+  }
+  .tag {
+    left: calc(var(--tc) * var(--k));
+    top: calc(var(--tt) * var(--k));
+    font-size: calc(var(--tf) * var(--k));
+    line-height: calc(var(--tl) * var(--k));
+  }
+  .title {
+    left: calc(var(--hc) * var(--k));
+    top: calc(var(--ht) * var(--k));
+    font-size: calc(var(--hf) * var(--k));
+    line-height: calc(var(--hl) * var(--k));
+  }
+
+  /* ---- Form slot: neutralises the offsets the form had in the old layout ---- */
+  .form-slot {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    padding-inline: 16px;
+  }
+  @layer utilities {
+    .form-slot :global(#form-registro) {
+      top: 0 !important;
+      right: 0 !important;
+      margin-top: 0 !important;
+    }
+  }
+  .legal {
+    position: relative;
+    z-index: 5;
+    margin: 12px auto 0;
+    padding-inline: 16px;
+    max-width: 500px;
+    font-size: 11px;
+    line-height: 1.1;
+    color: #fff;
+    text-align: center;
+  }
+
+  /* ---- Tablet (768px frame) ---- */
+  @media (min-width: 768px) {
+    .sky {
+      height: calc(976 * min(100vw, 1024px) / 768);
+    }
+    .hero {
+      --k: calc(100cqw / 768);
+      --pad: 520;
+      width: min(100%, 1024px);
+    }
+    .ly {
+      --cx: var(--tcx);
+      --cy: var(--tcy);
+      --w: var(--tw);
+      --h: var(--th);
+      --r: var(--tr);
+    }
+    .pill {
+      --cx: var(--tcx);
+      --cy: var(--tcy);
+      --w: var(--tw);
+      --h: var(--th);
+    }
+    .titles {
+      --tc: var(--ttc);
+      --tt: var(--ttt);
+      --tf: var(--ttf);
+      --tl: var(--ttl);
+      --hc: var(--thc);
+      --ht: var(--tht);
+      --hf: var(--thf);
+      --hl: var(--thl);
+    }
+  }
+
+  /* ---- Desktop (1280px frame): form on the right ---- */
+  @media (min-width: 1024px) {
+    .banner_sorteo {
+      padding-top: calc(48 * min(100vw, 2560px) / 1280);
+    }
+    .sky {
+      height: calc(826.34 * min(100vw, 2560px) / 1280);
+    }
+    .hero {
+      --k: calc(100cqw / 1280);
+      --pad: 0;
+      width: min(100%, 2560px);
+      min-height: max(calc(702 * var(--k)), 740px);
+      padding-bottom: 24px;
+    }
+    .ly {
+      --cx: var(--dcx);
+      --cy: var(--dcy);
+      --w: var(--dw);
+      --h: var(--dh);
+      --r: var(--dr);
+    }
+    .pill {
+      --cx: var(--dcx);
+      --cy: var(--dcy);
+      --w: var(--dw);
+      --h: var(--dh);
+    }
+    .titles {
+      --tc: var(--dtc);
+      --tt: var(--dtt);
+      --tf: var(--dtf);
+      --tl: var(--dtl);
+      --hc: var(--dhc);
+      --ht: var(--dht);
+      --hf: var(--dhf);
+      --hl: var(--dhl);
+    }
+    .form-slot {
+      justify-content: flex-end;
+      padding-right: calc(60 * var(--k));
+    }
+    @layer utilities {
+      .form-slot :global(#form-registro) {
+        margin-left: auto !important;
+        margin-right: 0 !important;
+      }
+    }
+    .legal {
+      margin-right: calc(60 * var(--k));
+      margin-left: auto;
+      text-align: left;
+      width: 380px;
+      max-width: 380px;
+    }
+    @media (min-width: 1280px) {
+      .legal {
+        width: 430px;
+        max-width: 430px;
+      }
+    }
+    @media (min-width: 1536px) {
+      .legal {
+        width: 540px;
+        max-width: 540px;
+      }
+    }
+  }
+</style>
