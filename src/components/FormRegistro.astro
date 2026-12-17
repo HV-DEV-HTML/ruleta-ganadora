@@ -156,9 +156,18 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
       </div>
     </fieldset>
     <fieldset class="inputCasual" style="display: none;">
-      <label for="phone" class="text-xs md:text-sm font-bold"
-        >Ingresa el número móvil de contacto</label
+      <label
+        for="phone"
+        class="text-xs md:text-sm font-bold flex gap-1 items-center"
       >
+        Ingresa el número móvil de contacto
+        <span
+          class="cursor-pointer trigger relative block"
+          data-tooltip="Te llamaremos para coordinar la entrega de tu premio."
+        >
+          <Fragment set:html={iconTooltip} />
+        </span>
+      </label>
       <input
         type="text"
         name="telefono"

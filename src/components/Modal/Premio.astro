@@ -189,7 +189,8 @@ const confetti = [
   /* Card: mobile layout first (335 x 577). */
   .premio-modal {
     --s: 0.5622;
-    --art-h: 212px;
+    /* Full stage height (419 * --s): a shorter box clipped the bottom of the box/shadow art */
+    --art-h: 236px;
   }
   .premio-modal__card {
     position: relative;
@@ -355,9 +356,11 @@ const confetti = [
 
   .premio-modal__prize {
     width: 100%;
+    position: relative;
     max-width: 291px;
     min-height: 108px;
-    margin-top: 11px;
+    /* -13px = 11px design gap - 24px of art height added above; the pill covers the shadow's tail */
+    margin-top: -13px;
     padding: 23px 16px 22px;
     border-radius: 24px;
     background: #da291c;
@@ -405,7 +408,8 @@ const confetti = [
   @media (min-width: 640px) {
     .premio-modal {
       --s: 0.9308;
-      --art-h: 351px;
+      /* full stage height (419 * --s) so the box shadow is not clipped */
+      --art-h: 390px;
     }
     .premio-modal__card {
       display: grid;
@@ -458,7 +462,9 @@ const confetti = [
       grid-row: 3;
       justify-self: stretch;
       max-width: none;
-      margin: 14px -50px 0 -38px;
+      position: relative;
+      /* 14px design gap - 39px of art height added above */
+      margin: -25px -50px 0 -38px;
       padding: 0 56.5px;
       font-size: 18px;
       line-height: 25px;

@@ -393,17 +393,23 @@ const slots = [
         }
       }
       &[data-slot="vales"] {
-        --r: 26.77;
-        --tx: -0.4;
-        --tilt: -60deg;
-        --pw: 22.54;
-        --ph: 25.37;
-        --lr: 17.14;
-        --ltx: 0.88;
+        /* API art is a 200x200 PNG with a landscape TV: square box, laid across the wedge */
+        --r: 27;
+        --tx: 0;
+        --tilt: 0deg;
+        --pw: 21;
+        --ph: 21;
+        --lr: 18;
+        --ltx: 0;
         /* "ELECTRODOMÉSTICOS" is one long word: shrink so it fits the wedge. */
         --lf: 1.42;
         .item__label {
           max-width: calc(var(--u) * 17);
+          /* lower mobile floor (default 7.5px) so the word fits the wedge at 390px */
+          font-size: max(calc(var(--u) * var(--lf)), 6px);
+          @media (max-width: 480px) {
+            font-size: 4px;
+          }
         }
       }
       &[data-slot="combo2"] {
