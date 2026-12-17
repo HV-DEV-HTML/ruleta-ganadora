@@ -57,7 +57,7 @@ const steps = [
 ---
 
 <section
-  class="relative bg-transparent text-white secparticipa overflow-x-clip pt-14 md:pt-18 lg:pt-80 xl:pt-94 2xl:pt-68"
+  class="relative bg-transparent text-white secparticipa overflow-x-clip pt-14 md:pt-18 lg:pt-76 xl:pt-94 2xl:pt-68"
 >
   <div class="container px-4 md:px-6 xl:px-0">
     <h2
@@ -538,6 +538,8 @@ const steps = [
   /* ---- Slider layout ---- */
   .swiperParticipa {
     overflow: hidden;
+    /* autoHeight rounds down; keep the last border from being clipped */
+    padding-bottom: 2px;
   }
   .swiperParticipa .swiper-wrapper {
     align-items: flex-start;
@@ -859,6 +861,10 @@ const steps = [
     swiperParticipa = new Swiper(".swiperParticipa", {
       slidesPerView: 1,
       spaceBetween: 30,
+      // Slider height follows the visible card(s) so the arrows stay close to the content
+      autoHeight: true,
+      observer: true,
+      observeSlideChildren: true,
       breakpoints: {
         768: { slidesPerView: 2 },
         1024: { slidesPerView: 3 },
