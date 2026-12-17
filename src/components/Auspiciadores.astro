@@ -1,55 +1,43 @@
 ---
-import logo_01 from "@/assets/images/auspiciadores/logo01.png"
-import logo_02 from "@/assets/images/auspiciadores/logo02.png"
-import logo_03 from "@/assets/images/auspiciadores/logo03.png"
-import logo_04 from "@/assets/images/auspiciadores/logo04.png"
-import logo_05 from "@/assets/images/auspiciadores/logo05.png"
-import logo_06 from "@/assets/images/auspiciadores/logo06.png"
-import logo_07 from "@/assets/images/auspiciadores/logo07.png"
-import logo_08 from "@/assets/images/auspiciadores/logo08.png"
+import xiaomi from "@/assets/images/auspiciadores/xiaomi.png"
+import vivo from "@/assets/images/auspiciadores/vivo.png"
+import honor from "@/assets/images/auspiciadores/honor.png"
+import motorola from "@/assets/images/auspiciadores/motorola.svg"
+import oakley from "@/assets/images/auspiciadores/oakley.png"
+// Sizes come from the Figma boxes: mobile (360), tablet (768) and desktop (1280)
 const auspiciadores = [
-  // {
-  //   image: logo_01.src,
-  //   name: "Tai Loy",
-  //   classname: "max-w-[60px] md:max-w-[92px] h-auto"
-  // },
   {
-    image: logo_02.src,
+    image: xiaomi.src,
     name: "Xiaomi",
-    classname: "max-h-[18px] md:max-h-[26px] h-auto"
+    classname: "w-[82.9px] h-[12.8px] md:w-[215.3px] md:h-[33.2px] xl:w-[171.3px] xl:h-[26.4px] object-cover"
   },
   {
-    image: logo_04.src,
-    name: "OPPO",
-    classname: "max-h-[38px] md:max-w-fit h-auto"
+    image: vivo.src,
+    name: "vivo",
+    classname: "w-[64.7px] h-[19.1px] md:w-[168px] md:h-[49.6px] xl:w-[133.6px] xl:h-[39.5px] object-contain"
   },
   {
-    image: logo_08.src,
-    name: "Ofimarket",
-    classname: "max-h-[38px] md:max-w-fit md:max-h-[44px] h-auto"
+    image: honor.src,
+    name: "HONOR",
+    classname: "w-[71.5px] h-[23.1px] md:w-[185.8px] md:h-[59.9px] xl:w-[147.8px] xl:h-[47.7px] object-contain"
   },
   {
-    image: logo_05.src,
+    image: motorola.src,
     name: "motorola",
-    classname: "max-h-[30px] md:max-h-[40px] h-auto"
+    classname: "w-[101.4px] h-[23px] md:w-[263.5px] md:h-[59.8px] xl:w-[209.5px] xl:h-[47.6px]"
   },
   {
-    image: logo_06.src,
-    name: "huawei",
-    classname: "max-h-[30px] md:max-h-[40px] h-auto"
-  },
-  // {
-  //   image: logo_07.src,
-  //   name: "HONOR",
-  //   classname: "max-h-[22px] md:max-h-[26px] h-auto"
-  // }
+    image: oakley.src,
+    name: "Oakley",
+    classname: "w-[72.5px] h-[26.9px] md:w-[188.4px] md:h-[70px] xl:w-[149.8px] xl:h-[55.7px] object-contain"
+  }
 ]
 ---
 
 <section class="relative bg-transparent z-10 text-white pb-14 xl:pb-10">
   <div class="container">
-    <h3 class="text-center font-amx-bold text-2xl xl:text-[42px]">Auspiciadores</h3>
-    <div class="flex flex-wrap justify-center items-center gap-8 md:gap-12 pt-6 md:pt-12 pb-12 xl:pb-6">
+    <h3 class="text-center font-amx-bold text-2xl md:text-[32px] xl:text-[40px]">Auspiciadores</h3>
+    <div class="flex flex-wrap xl:flex-nowrap justify-center items-center mx-auto max-w-[290px] md:max-w-[540px] xl:max-w-[1100px] gap-x-[34.3px] gap-y-[34.3px] md:gap-x-[89px] md:gap-y-10 xl:gap-x-[70.9px] pt-8 md:pt-[46px] xl:pt-[43px] pb-12 xl:pb-6">
       {auspiciadores.map((auspiciador, index) => (
         <img class={auspiciador.classname} src={auspiciador.image} alt={auspiciador.name}/>
       ))}
