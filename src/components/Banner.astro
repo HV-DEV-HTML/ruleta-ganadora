@@ -90,29 +90,39 @@ import BannerRuleta from "@components/BannerRuleta.astro";
 
   // Aplicar animación de float y parallax a todos los iconos con clase .icon_parallax
   const iconsParallax = banner.querySelectorAll(".icon_parallax");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  iconsParallax.forEach((icon) => {
-    const iconEl = icon as HTMLElement;
-    const delay = parseFloat(iconEl.dataset.delay || "0");
-    const invertX = iconEl.dataset.invertX === "true";
+  // Icons are scaled with the banner, so the float distance follows the breakpoint
+  const floatDistance = window.matchMedia("(min-width: 1024px)").matches
+    ? 25
+    : window.matchMedia("(min-width: 768px)").matches
+      ? 16
+      : 8;
 
-    applyFloatWithParallax(
-      iconEl,
-      {
-        distance: 25,
-        duration: 2,
-        ease: "sine.inOut",
-        delay: delay,
-      },
-      {
-        container: banner,
-        intensity: 30,
-        duration: 0.3,
-        ease: "power2.out",
-        enableX: true,
-        enableY: false,
-        invertX: invertX,
-      },
-    );
-  });
+  if (!reduceMotion) {
+    iconsParallax.forEach((icon) => {
+      const iconEl = icon as HTMLElement;
+      const delay = parseFloat(iconEl.dataset.delay || "0");
+      const invertX = iconEl.dataset.invertX === "true";
+
+      applyFloatWithParallax(
+        iconEl,
+        {
+          distance: floatDistance,
+          duration: 2,
+          ease: "sine.inOut",
+          delay: delay,
+        },
+        {
+          container: banner,
+          intensity: floatDistance > 8 ? 30 : 12,
+          duration: 0.3,
+          ease: "power2.out",
+          enableX: true,
+          enableY: false,
+          invertX: invertX,
+        },
+      );
+    });
+  }
 </script>
