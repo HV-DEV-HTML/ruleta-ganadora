@@ -140,6 +140,14 @@ const textVars = (["m", "t", "d"] as const)
   </div>
 </section>
 
+<script>
+  // Every ".goToForm" button (Premios CTA, Auspiciadores CTA) scrolls to this hero, where the form lives.
+  document.addEventListener("click", (e) => {
+    if (!(e.target as Element).closest(".goToForm")) return;
+    document.querySelector(".banner_sorteo .hero")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+</script>
+
 <style>
   .banner_sorteo {
     padding-top: 0;
@@ -168,7 +176,7 @@ const textVars = (["m", "t", "d"] as const)
   /* ---- Hero stage: design px * --k ---- */
   .hero {
     --k: calc(100cqw / 360);
-    --pad: 385;
+    --pad: 350;
     container-type: inline-size;
     position: relative;
     z-index: 1;

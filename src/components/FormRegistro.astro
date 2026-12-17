@@ -72,7 +72,7 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
         id="name"
         inputmode="text"
         minlength="4"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg placeholder:text-[#75787C] text-black text-[15px] focus:outline-none"
+        class="w-full px-3 py-2 border border-gray-300 rounded-lg placeholder:text-[#75787C] text-black text-[15px] focus:outline-none disabled:text-gray-500"
         placeholder="Nombres y apellidos"
         required
         disabled
@@ -274,6 +274,14 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
   </form>
 
 <style>
+  /* Name is read-only (filled by the API): keep it gray like "Servicio asociado", never green */
+  /* Tailwind's .border-green-500 is !important inside @layer utilities; for !important the
+     earlier layer wins, so this has to live in a layer that comes before it. */
+  @layer base {
+    #name.border-green-500 {
+      border-color: #d1d5db !important;
+    }
+  }
   .indicacion {
     color: #75787c;
     font-size: 11px;

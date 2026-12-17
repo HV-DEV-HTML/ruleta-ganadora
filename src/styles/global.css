@@ -308,6 +308,10 @@ body.scrollhidden {
   position: fixed !important;
 }
 
+#cPal{
+  overflow: hidden;
+}
+
 /* Premios orbit */
 .premios-orbita {
   width: 280px;
