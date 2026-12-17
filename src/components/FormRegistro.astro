@@ -415,6 +415,12 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
       });
     };
 
+    // The locked name can hold values that do not pass the rules (e.g. digits from the API)
+    const showNameError = () => {
+      if (!validator || realNameValue.length === 0) return;
+      validator.revalidateField("#name");
+    };
+
     const checkIfPhoneOptionHasPlus = () => {
       if (!fieldPhone) return false;
 
@@ -486,7 +492,9 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
 
       // Revalidar todos los campos para actualizar el estado del botón submit
       if (validator) {
-        validator.revalidate();
+        // revalidate() clears the error labels of fields the user never touched.
+        // The name is locked (always untouched), so its error is shown again afterwards.
+        validator.revalidate().finally(showNameError);
       }
     };
 
@@ -548,7 +556,7 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
     const setValuesForm = (user) => {
       realNameValue = user.fullName;
       fieldName.value = maskName(realNameValue);
-      fieldName.disabled = false;
+      // The name always comes from the API and stays locked
       realEmailValue = user.email.trim();
       realEmail2Value = user.email.trim(); // 🔥 CLAVE
 
