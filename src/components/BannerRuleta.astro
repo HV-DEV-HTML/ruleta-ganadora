@@ -108,21 +108,34 @@ const textVars = (["m", "t", "d"] as const)
         <source srcset={mano_der_t.src} media="(min-width: 768px)" />
         <img src={mano_der_m.src} alt="" />
       </picture>
-      <div class="ly crop e36" style={boxVars("e36")}>
-        <img src={e36.src} alt="" />
+      <!-- Prize icons: each one floats on its own (GSAP, see Banner.astro) -->
+      <div class="float icon_parallax" style="--in:0.55s" data-delay="0.2" data-invert-x="true">
+        <div class="ly crop e36" style={boxVars("e36")}>
+          <img src={e36.src} alt="" />
+        </div>
       </div>
-      <img class="ly e37" style={boxVars("e37")} src={e37.src} alt="" />
-      <img class="ly e38" style={boxVars("e38")} src={e38.src} alt="" />
-      <img class="ly shadow e34" style={boxVars("e34")} src={e34.src} alt="" />
-      <img class="ly shadow e39" style={boxVars("e39")} src={e39.src} alt="" />
-      <img class="ly e35" style={boxVars("e35")} src={e35.src} alt="" />
+      <div class="float icon_parallax" style="--in:0.85s" data-delay="0.8" data-invert-x="true">
+        <img class="ly e37" style={boxVars("e37")} src={e37.src} alt="" />
+      </div>
+      <div class="float icon_parallax" style="--in:0.4s" data-delay="0" data-invert-x="false">
+        <img class="ly e38" style={boxVars("e38")} src={e38.src} alt="" />
+      </div>
+      <div class="float icon_parallax" style="--in:0.7s" data-delay="0.5" data-invert-x="true">
+        <img class="ly shadow e34" style={boxVars("e34")} src={e34.src} alt="" />
+      </div>
+      <div class="float icon_parallax" style="--in:1s" data-delay="0.2" data-invert-x="false">
+        <img class="ly shadow e39" style={boxVars("e39")} src={e39.src} alt="" />
+      </div>
+      <div class="float icon_parallax" style="--in:1.15s" data-delay="0.8" data-invert-x="true">
+        <img class="ly e35" style={boxVars("e35")} src={e35.src} alt="" />
+      </div>
     </div>
 
     <div class="form-slot">
       <FormRegistro />
     </div>
     <p class="legal">
-      No aplica para RUC 20 ni líneas corporativas. Vale del 24/02/26 al 15/03/26 y/o hasta agotar stock. Total de premios: 1 531 661. Max. 1 premio por línea o play Claro Hogar. Premio de celulares no disponible para prepago. También participan clientes actuales que realicen las operaciones de la promoción. Tipos de premios según plan y restricciones. Premios por plan y restricciones: <a class="underline btnTab" href="https://claro.pe/ruletaganadora">claro.pe/ruletaganadora</a>
+      Conoce todas las transacciones participantes en <a class="underline btnTab" href="https://claro.pe/ruletaganadora">claro.pe/ruletaganadora</a>. *Regístrate en el formulario y acepta la recepción de publicidad para poder participar de la Ruleta ganadora. No aplica para RUC 20. Vale del 24/12/26 al 31/12/26 y/o hasta agotar stock. Stock de premios: 25035. Max. 1 premio por cliente. Participan clientes que realicen las operaciones válidas de la promoción. Tipos de premios, operaciones válidas y restricciones en: <a class="underline btnTab" href="https://claro.pe/ruletaganadora">claro.pe/ruletaganadora</a>
     </p>
   </div>
 </section>
@@ -155,7 +168,7 @@ const textVars = (["m", "t", "d"] as const)
   /* ---- Hero stage: design px * --k ---- */
   .hero {
     --k: calc(100cqw / 360);
-    --pad: 400;
+    --pad: 385;
     container-type: inline-size;
     position: relative;
     z-index: 1;
@@ -218,6 +231,37 @@ const textVars = (["m", "t", "d"] as const)
     left: 15.68%;
     top: 0;
     width: 68.64%;
+  }
+  /* Animation wrapper: same box as .art, so the icon keeps its own CSS position and rotation */
+  .float {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  /*
+    Entrance: the icons pop in one after another. Uses the individual `scale`,
+    `translate` and `opacity` properties so it never fights the rotation set in
+    `transform` or the GSAP float on the wrapper.
+  */
+  .float > .ly {
+    animation: icon-in 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) var(--in, 0s) both;
+  }
+  @keyframes icon-in {
+    from {
+      opacity: 0;
+      scale: 0.4;
+      translate: 0 calc(28 * var(--k));
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+      translate: 0 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .float > .ly {
+      animation: none;
+    }
   }
   .hand {
     display: block;
@@ -294,12 +338,13 @@ const textVars = (["m", "t", "d"] as const)
     position: relative;
     z-index: 5;
     margin: 12px auto 0;
-    padding-inline: 16px;
+    padding-inline: 0;
     max-width: 500px;
-    font-size: 11px;
+    font-size: 9px;
     line-height: 1.1;
     color: #fff;
     text-align: center;
+    text-transform: uppercase;
   }
 
   /* ---- Tablet (768px frame) ---- */

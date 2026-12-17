@@ -1,21 +1,24 @@
 ---
-import watch from "@/assets/images/premios/watch.webp";
-import zte from "@/assets/images/premios/zte.webp";
-import earbuds from "@/assets/images/premios/earbuds.webp";
+import motorola from "@/assets/images/premios/motorola.webp";
 import redmi from "@/assets/images/premios/redmi.webp";
-import giftcards from "@/assets/images/premios/giftcards.webp";
+import zte from "@/assets/images/premios/zte.webp";
+import tv from "@/assets/images/premios/tv.webp";
+import headphones from "@/assets/images/premios/headphones.webp";
+import coffee from "@/assets/images/premios/coffee.webp";
 import arrow from "@/assets/icons/premios/arrow-right.svg";
 import arrow_mobile from "@/assets/icons/premios/arrow-right-mobile.svg";
 
-// Tile ids follow the Figma layer names (Premio 02 ... Premio 08)
+// Tile ids follow the desktop order in Figma (Premio 01 ... Premio 07).
+// box  = product frame inside the tile, in % of the tile: centre x, centre y, width, height, rotation (deg)
+// crop = how the image sits inside that frame, in %: left, top, width, height
 const tiles = [
-  { id: "p2", tone: "white", image: watch, alt: "Smartband blanca" },
-  { id: "p3", tone: "pink", image: zte, alt: "Celular ZTE A56 Pro" },
-  { id: "p4", tone: "white", image: earbuds, alt: "Audífonos inalámbricos" },
-  { id: "p5", tone: "red", title: "+10GB", detail: "Adicionales" },
-  { id: "p6", tone: "pink", image: redmi, alt: "Celular Redmi Note 14" },
-  { id: "p7", tone: "white", image: giftcards, alt: "Gift cards" },
-  { id: "p8", tone: "red", title: "Bono", detail: "de velocidad adicional" },
+  { id: "p1", tone: "white", image: motorola, alt: "Celular Motorola Edge 60 Fusion", box: [48.98, 48.37, 63.01, 74.06, -0.76], crop: [0, 0, 100, 100] },
+  { id: "p2", tone: "pink", image: redmi, alt: "Celular Redmi Note 14", box: [50.18, 49.08, 62.8, 72.27, 0.88], crop: [1.04, 0, 97.92, 100] },
+  { id: "p3", tone: "white", image: zte, alt: "Celular ZTE A56 Pro", box: [50.63, 47.72, 64.11, 73.78, 0.9], crop: [0.8, 0, 97.92, 100] },
+  { id: "p4", tone: "red", title: "+GB", detail: "Adicionales" },
+  { id: "p5", tone: "pink", image: tv, alt: "Televisor Samsung QLED", box: [50.94, 49.84, 77.28, 44.59, 0.79], crop: [-4.4, -8.24, 108.8, 120] },
+  { id: "p6", tone: "white", image: headphones, alt: "Audífonos inalámbricos", box: [47.58, 51.52, 74.5, 50.85, -22], crop: [0, -9.92, 100, 123.97] },
+  { id: "p7", tone: "red", image: coffee, alt: "Cafetera", box: [50, 50, 72.36, 64.92, 2.53], crop: [-17.93, -14.94, 135.86, 127.92] },
 ];
 ---
 
@@ -26,15 +29,20 @@ const tiles = [
         tiles.map((tile) => (
           <div class={`tile tile--${tile.tone}`} data-tile={tile.id}>
             {tile.image ? (
-              <img
+              <div
                 class="product"
-                src={tile.image.src}
-                width={tile.image.width}
-                height={tile.image.height}
-                alt={tile.alt}
-                loading="lazy"
-                decoding="async"
-              />
+                style={`--bx:${tile.box[0]};--by:${tile.box[1]};--bw:${tile.box[2]};--bh:${tile.box[3]};--br:${tile.box[4]}deg`}
+              >
+                <img
+                  src={tile.image.src}
+                  width={tile.image.width}
+                  height={tile.image.height}
+                  alt={tile.alt}
+                  loading="lazy"
+                  decoding="async"
+                  style={`--il:${tile.crop[0]};--it:${tile.crop[1]};--iw:${tile.crop[2]};--ih:${tile.crop[3]}`}
+                />
+              </div>
             ) : (
               <>
                 <p class="tile-title">{tile.title}</p>
@@ -81,13 +89,14 @@ const tiles = [
   /*
     Design px -> screen px: every measure is "design px * --k".
     --k = 100cqw / design frame width (360 mobile, 768 tablet, 1280 desktop).
-    --s = tile size relative to the desktop tile (155.09px wide in Figma).
+    --s = tile size relative to the desktop tile (156.66px wide in Figma).
+    Tile centres already include the Figma frame offset (the frame is wider than the viewport).
   */
   .premios {
     --k: calc(100cqw / 360);
-    --s: 0.6279;
-    --tw: 97.372; /* tile width in design px */
-    --th: 115.075;
+    --s: 0.5732;
+    --tw: 89.8; /* tile width in design px */
+    --th: 106.13;
     container-type: inline-size;
     width: min(100%, 420px);
     margin-inline: auto;
@@ -96,7 +105,7 @@ const tiles = [
   }
   .arc {
     position: relative;
-    height: calc(322 * var(--k));
+    height: calc(296 * var(--k));
   }
 
   /* ---- Tile ---- */
@@ -108,12 +117,12 @@ const tiles = [
     width: calc(var(--tw) * var(--k));
     height: calc(var(--th) * var(--k));
     z-index: var(--z, 1);
-    border-radius: calc(28.198 * var(--q));
+    border-radius: calc(28.483 * var(--q));
     transform: rotate(var(--r, 0deg));
     transition:
       transform 0.3s ease,
       box-shadow 0.3s ease;
-    box-shadow: 0 calc(12.689 * var(--q)) calc(25.378 * var(--q)) rgba(64, 0, 0, 0.35);
+    box-shadow: 0 calc(12.817 * var(--q)) calc(25.635 * var(--q)) rgba(64, 0, 0, 0.35);
     cursor: pointer;
   }
   .tile--white {
@@ -124,38 +133,47 @@ const tiles = [
   }
   .tile--red {
     background: #da291c;
-    border: calc(1.41 * var(--q)) solid rgba(255, 255, 255, 0.35);
+    border: calc(1.424 * var(--q)) solid rgba(255, 255, 255, 0.35);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: calc(4.23 * var(--q));
-    padding-inline: calc(14.099 * var(--q));
+    padding-inline: calc(14.242 * var(--q));
     text-align: center;
     line-height: normal;
   }
   .product {
     position: absolute;
-    left: 11.36%;
-    top: 13.46%;
-    width: 77.27%;
-    height: 73.07%;
-    object-fit: contain;
+    left: calc((var(--bx) - var(--bw) / 2) * 1%);
+    top: calc((var(--by) - var(--bh) / 2) * 1%);
+    width: calc(var(--bw) * 1%);
+    height: calc(var(--bh) * 1%);
+    transform: rotate(var(--br, 0deg));
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .product img {
+    position: absolute;
+    max-width: none;
+    left: calc(var(--il) * 1%);
+    top: calc(var(--it) * 1%);
+    width: calc(var(--iw) * 1%);
+    height: calc(var(--ih) * 1%);
   }
   .tile-title {
-    width: 100%;
-    font-weight: 700;
-    font-size: calc(36.658 * var(--q));
-  }
-  .tile[data-tile="p8"] .tile-title {
-    font-size: calc(39.478 * var(--q));
+    font-weight: 900;
+    font-size: calc(59.493 * var(--q));
+    letter-spacing: calc(3.5696 * var(--q));
+    text-transform: uppercase;
+    white-space: nowrap;
   }
   .tile-detail {
-    width: 100%;
-    font-weight: 500;
-    font-size: calc(11.279 * var(--q));
-    letter-spacing: calc(0.6768 * var(--q));
+    margin-top: calc(-5.9 * var(--q));
+    font-weight: 900;
+    font-size: calc(16.937 * var(--q));
+    letter-spacing: calc(1.0162 * var(--q));
     text-transform: uppercase;
+    white-space: nowrap;
   }
 
   /* Hover: the tile lifts and grows above its neighbours */
@@ -173,13 +191,13 @@ const tiles = [
   }
 
   /* ---- Mobile positions (centre x/y in a 360px frame) ---- */
-  [data-tile="p4"] { --cx: 70.27;  --cy: 78.46;  --r: -11deg;   --z: 1; }
-  [data-tile="p5"] { --cx: 179.68; --cy: 57.54;  --r: 0deg;     --z: 1; }
-  [data-tile="p6"] { --cx: 289.1;  --cy: 78.48;  --r: 11deg;    --z: 1; }
-  [data-tile="p7"] { --cx: 222.97; --cy: 195.19; --r: 7.51deg;  --z: 2; }
-  [data-tile="p8"] { --cx: 321.12; --cy: 224.5;  --r: 15.5deg;  --z: 3; }
-  [data-tile="p2"] { --cx: 24.36;  --cy: 234.85; --r: -18.21deg; --z: 4; }
-  [data-tile="p3"] { --cx: 120.23; --cy: 196.89; --r: -9.54deg; --z: 5; }
+  [data-tile="p1"] { --cx: 76.64;  --cy: 72.38;  --r: -13.28deg; --z: 7; }
+  [data-tile="p2"] { --cx: 178.88; --cy: 53.56;  --r: 0.64deg;   --z: 1; }
+  [data-tile="p3"] { --cx: 278.75; --cy: 73.74;  --r: 10.84deg;  --z: 2; }
+  [data-tile="p4"] { --cx: 49.66;  --cy: 214.66; --r: -17.32deg; --z: 3; }
+  [data-tile="p5"] { --cx: 136.87; --cy: 185.04; --r: -7.23deg;  --z: 4; }
+  [data-tile="p6"] { --cx: 229.17; --cy: 184.21; --r: 8.86deg;   --z: 5; }
+  [data-tile="p7"] { --cx: 317.03; --cy: 214.79; --r: 14.82deg;  --z: 6; }
 
   /* ---- Copy ---- */
   .copy {
@@ -241,21 +259,21 @@ const tiles = [
   @media (min-width: 768px) {
     .premios {
       --k: calc(100cqw / 768);
-      --s: 1.2849;
+      --s: 1.2719;
       --tw: 199.264;
       --th: 235.493;
       width: min(100%, 768px);
     }
     .arc {
-      height: calc(624 * var(--k));
+      height: calc(640 * var(--k));
     }
-    [data-tile="p4"] { --cx: 160.27; --cy: 160.57; --r: -11deg; }
-    [data-tile="p5"] { --cx: 384.16; --cy: 117.75; --r: 0deg; }
-    [data-tile="p6"] { --cx: 608.09; --cy: 160.6;  --r: 11deg; }
-    [data-tile="p7"] { --cx: 472.76; --cy: 399.44; --r: 7.51deg; }
-    [data-tile="p8"] { --cx: 673.61; --cy: 459.43; --r: 15.5deg; }
-    [data-tile="p2"] { --cx: 66.33;  --cy: 480.6;  --r: -18.21deg; }
-    [data-tile="p3"] { --cx: 262.53; --cy: 402.9;  --r: -9.54deg; }
+    [data-tile="p1"] { --cx: 158.03; --cy: 160.6;  --r: -13.28deg; }
+    [data-tile="p2"] { --cx: 384.91; --cy: 118.86; --r: 0.64deg; }
+    [data-tile="p3"] { --cx: 606.52; --cy: 163.63; --r: 10.84deg; }
+    [data-tile="p4"] { --cx: 98.16;  --cy: 476.34; --r: -17.32deg; }
+    [data-tile="p5"] { --cx: 291.68; --cy: 410.6;  --r: -7.23deg; }
+    [data-tile="p6"] { --cx: 496.5;  --cy: 408.77; --r: 8.86deg; }
+    [data-tile="p7"] { --cx: 691.46; --cy: 476.62; --r: 14.82deg; }
 
     .copy {
       gap: calc(27 * var(--k));
@@ -295,21 +313,21 @@ const tiles = [
     .premios {
       --k: calc(100cqw / 1280);
       --s: 1;
-      --tw: 155.09;
-      --th: 183.289;
+      --tw: 156.657;
+      --th: 185.14;
       position: relative;
       width: min(100%, 1280px);
     }
     .arc {
       height: calc(594 * var(--k));
     }
-    [data-tile="p2"] { --cx: 173.22;  --cy: 362.29; --r: -33deg; --z: 1; }
-    [data-tile="p3"] { --cx: 289.74;  --cy: 217.81; --r: -22deg; --z: 2; }
-    [data-tile="p4"] { --cx: 443.45;  --cy: 124.98; --r: -11deg; --z: 3; }
-    [data-tile="p5"] { --cx: 617.7;   --cy: 91.64;  --r: 0deg;   --z: 4; }
-    [data-tile="p6"] { --cx: 791.98;  --cy: 124.99; --r: 11deg;  --z: 3; }
-    [data-tile="p7"] { --cx: 950.1;   --cy: 217.53; --r: 22deg;  --z: 2; }
-    [data-tile="p8"] { --cx: 1069.74; --cy: 361.92; --r: 33deg;  --z: 1; }
+    [data-tile="p1"] { --cx: 173.97;  --cy: 365.96; --r: -33deg; --z: 1; }
+    [data-tile="p2"] { --cx: 291.71;  --cy: 220;    --r: -22deg; --z: 2; }
+    [data-tile="p3"] { --cx: 446.96;  --cy: 126.24; --r: -11deg; --z: 3; }
+    [data-tile="p4"] { --cx: 623.04;  --cy: 92.57;  --r: 0deg;   --z: 4; }
+    [data-tile="p5"] { --cx: 798.97;  --cy: 126.24; --r: 11deg;  --z: 3; }
+    [data-tile="p6"] { --cx: 958.75;  --cy: 219.73; --r: 22deg;  --z: 2; }
+    [data-tile="p7"] { --cx: 1079.58; --cy: 365.58; --r: 33deg;  --z: 1; }
 
     .copy {
       position: absolute;
