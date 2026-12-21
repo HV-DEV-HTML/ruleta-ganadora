@@ -53,7 +53,7 @@ const base = (img = {}) => [
     sub(8, "Combo 1", img.combo1 ?? abs(combo1)),
     sub(9, "Combo 2", img.combo2 ?? abs(combo2)),
   ]),
-  type(13, "Electrodomésticos", img.vales ?? abs(vales)),
+  type(13, "Electrohogar", img.vales ?? abs(vales)),
 ];
 
 const SLOT_KEYS = ["bonos", "vales", "equipos", "combo1", "combo2"];
@@ -63,7 +63,7 @@ const setStock = (products, keys) => {
   return products.map((p) => {
     const copy = { ...p };
     if (p.prizeTypeName === "Bonos Adicionales" && off.has("bonos")) copy.hasStock = false;
-    if (p.prizeTypeName === "Electrodomésticos" && off.has("vales")) copy.hasStock = false;
+    if (p.prizeTypeName === "Electrohogar" && off.has("vales")) copy.hasStock = false;
     if (p.prizeTypeName === "Equipos y accesorios" && off.has("equipos")) copy.hasStock = false;
     if (p.prizeTypeName === "Combos") {
       copy.subtypes = p.subtypes.map((s) => ({

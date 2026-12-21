@@ -20,7 +20,7 @@ import bg_desktop from "@/assets/images/banner_desktop.webp";
 // initial value of data-nombre (the API name overwrites it later).
 const slots = [
   { slot: "bonos", nombre: "Bonos Adicionales", label: "Bonos Adicionales", img: prize_gift },
-  { slot: "vales", nombre: "Electrodomésticos", label: "Electrodomésticos", img: prize_vales },
+  { slot: "vales", nombre: "Electrohogar", label: "Electrohogar", img: prize_vales },
   {
     slot: "combo2",
     nombre: "Artefactos",
@@ -401,7 +401,7 @@ const slots = [
         --ph: 21;
         --lr: 18;
         --ltx: 0;
-        /* "ELECTRODOMÉSTICOS" is one long word: shrink so it fits the wedge. */
+        /* "ELECTROHOGAR" is one long word: shrink so it fits the wedge. */
         --lf: 1.42;
         .item__label {
           max-width: calc(var(--u) * 17);
@@ -996,7 +996,7 @@ const slots = [
           dataProducts.find((product) => product.prizeTypeName === name);
         const bonosResponse = findType("Bonos Adicionales");
         const equiposYAccesoriosResponse = findType("Equipos y accesorios");
-        const valesResponse = findType("Electrodomésticos");
+        const valesResponse = findType("Electrohogar") ?? dataProducts.find((product) => Number(product.prizeTypeId) === 13);
         const combosResponse = findType("Combos");
         const subtypes = combosResponse?.subtypes ?? [];
         const comboRef = combosResponse?.imageUrl;
