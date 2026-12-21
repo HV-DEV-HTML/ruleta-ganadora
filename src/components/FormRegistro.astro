@@ -173,9 +173,10 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
         name="telefono"
         id="telefono"
         maxlength="9"
-        class="w-full px-3 py-2 border border-gray-300 rounded-lg placeholder:text-[#75787C] text-black text-[15px] focus:outline-none"
+        class="w-full px-3 py-2 border border-gray-300 rounded-lg placeholder:text-[#75787C] text-black text-[15px] focus:outline-none disabled:text-gray-500"
         placeholder="Ingrese su número de teléfono"
         required
+        disabled
       />
     </fieldset>
     <fieldset>
@@ -522,6 +523,7 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
       fieldDepartament.disabled = false;
       fieldProvince.disabled = false;
       inputcorreo2.disabled = false;
+      inputTelefono.disabled = false; // enabled once the DNI data has loaded
       fieldPhone.innerHTML = `<option value="">Selecciona tu servicio</option>`;
 
       if (Array.isArray(user.services) && user.services.length > 0) {
@@ -1335,6 +1337,7 @@ import iconTooltip from "@/assets/icons/tooltip.svg?raw";
       fieldName.disabled = true;
       fieldEmail.disabled = true;
       fieldDni.disabled = true;
+      inputTelefono.disabled = true;
       submitBtn.disabled = true;
       realDniValue = "";
       realEmail2Value = "";
