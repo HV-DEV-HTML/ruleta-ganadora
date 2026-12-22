@@ -7,7 +7,7 @@ import tailwindcss from '@tailwindcss/vite';
 const isGitHubPages = process.env.GITHUB_ACTIONS === 'true';
 const isDevelopmentMode = process.argv.includes('--mode') && process.argv[process.argv.indexOf('--mode') + 1] === 'development';
 
-const apiUrlRuleta = isDevelopmentMode ? 'https://api-ruleta.dev-limprod.com/api' : 'https://api_ruleta.claromarketingcloud.pe/api';
+const apiUrlRuleta = isDevelopmentMode ? 'https://api-ruleta.dev-limprod.com/api' : 'https://cms_ruleta.claromarketingcloud.pe/api';
 console.log(isDevelopmentMode);
 
 export default defineConfig({
