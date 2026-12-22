@@ -103,7 +103,7 @@ const textVars = (["m", "t", "d"] as const)
       <div class="ly crop brillo" style={boxVars("brillo")}>
         <img src={brillo.src} alt="" />
       </div>
-      <picture class="ly hand" style={boxVars("manoDer")}>
+      <picture class="ly hand hand-right" style={boxVars("manoDer")}>
         <source srcset={mano_der_d.src} media="(min-width: 1024px)" />
         <source srcset={mano_der_t.src} media="(min-width: 768px)" />
         <img src={mano_der_m.src} alt="" />
@@ -121,10 +121,10 @@ const textVars = (["m", "t", "d"] as const)
         <img class="ly e38" style={boxVars("e38")} src={e38.src} alt="" />
       </div>
       <div class="float icon_parallax" style="--in:0.7s" data-delay="0.5" data-invert-x="true">
-        <img class="ly shadow e34" style={boxVars("e34")} src={e34.src} alt="" />
+        <img class="ly icon-shadow e34" style={boxVars("e34")} src={e34.src} alt="" />
       </div>
       <div class="float icon_parallax" style="--in:1s" data-delay="0.2" data-invert-x="false">
-        <img class="ly shadow e39" style={boxVars("e39")} src={e39.src} alt="" />
+        <img class="ly icon-shadow e39" style={boxVars("e39")} src={e39.src} alt="" />
       </div>
       <div class="float icon_parallax" style="--in:1.15s" data-delay="0.8" data-invert-x="true">
         <img class="ly e35" style={boxVars("e35")} src={e35.src} alt="" />
@@ -215,7 +215,7 @@ const textVars = (["m", "t", "d"] as const)
     max-width: none;
     display: block;
   }
-  .shadow {
+  .icon-shadow {
     filter: drop-shadow(0 calc(3.443 * var(--k)) calc(5.738 * var(--k)) rgba(0, 0, 0, 0.5));
   }
   .brillo {
@@ -405,6 +405,28 @@ const textVars = (["m", "t", "d"] as const)
       min-height: max(calc(702 * var(--k)), 740px);
       padding-bottom: 24px;
     }
+    /*
+      Keep the form and legal inside the Claro header content width: 1240px, and
+      1400px from 1500px up. Capped at 179 design px so the form never moves left
+      of the right hand's edge (x=1101).
+    */
+    .form-slot,
+    .legal {
+      --header: 1240px;
+      --edge: max(calc(60 * var(--k)), min(calc((100cqw - var(--header)) / 2), calc(179 * var(--k))));
+    }
+    @media (min-width: 1500px) {
+      .form-slot,
+      .legal {
+        --header: 1400px;
+      }
+    }
+    /* The arm ends inside the frame and peeks out below the form: fade it out
+       before the cut. */
+    .hand-right img {
+      -webkit-mask-image: linear-gradient(to right, #000 65%, transparent 92%);
+      mask-image: linear-gradient(to right, #000 65%, transparent 92%);
+    }
     .ly {
       --cx: var(--dcx);
       --cy: var(--dcy);
@@ -430,7 +452,7 @@ const textVars = (["m", "t", "d"] as const)
     }
     .form-slot {
       justify-content: flex-end;
-      padding-right: calc(60 * var(--k));
+      padding-right: var(--edge);
     }
     @layer utilities {
       .form-slot :global(#form-registro) {
@@ -439,7 +461,7 @@ const textVars = (["m", "t", "d"] as const)
       }
     }
     .legal {
-      margin-right: calc(60 * var(--k));
+      margin-right: var(--edge);
       margin-left: auto;
       text-align: left;
       width: 380px;
