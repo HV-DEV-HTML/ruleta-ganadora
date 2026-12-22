@@ -1,3 +1,5 @@
+import { mergeServiceStock } from './prizeStock';
+
 const URL_API = import.meta.env.API_URL_RULETA || 'https://api_ruleta.claromarketingcloud.pe/api'
 
 /**
@@ -254,6 +256,29 @@ export async function verifyCode(code, { email, docNumber } = {}) {
   }
 }
 
+// Per-service stock. A failure here must not block the wheel: without it the
+// list keeps the stock reported by allowed-prize-types.
+async function getTypesWithSubtypes(serviceId) {
+  try {
+    const response = await fetch(`${URL_API}/prize/types-with-subtypes?serviceId=${serviceId}`, {
+      method: 'GET',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error(`Error getTypesWithSubtypes (${response.status})`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.warn('Error en getTypesWithSubtypes:', error);
+    return null;
+  }
+}
+
 export async function getListProducts(provinceId, serviceId) {
   try {
     const response = await fetch(`${URL_API}/Provinces/${provinceId}/allowed-prize-types?serviceId=${serviceId}`, {
@@ -270,7 +295,8 @@ export async function getListProducts(provinceId, serviceId) {
     }
 
     const data = await response.json();
-    return data;
+    const serviceTypes = await getTypesWithSubtypes(serviceId);
+    return { ...data, data: mergeServiceStock(data?.data ?? [], serviceTypes) };
 
   } catch (error) {
     console.error('Error en getListProducts:', error);
