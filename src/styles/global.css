@@ -347,6 +347,7 @@ body.scrollhidden {
   border-radius: 6px;
   background-color: #2a3341;
   position: absolute;
+  z-index: 10;
   left: 50%;
   bottom: calc(100% + 15px);
   transform: translateX(-50%);

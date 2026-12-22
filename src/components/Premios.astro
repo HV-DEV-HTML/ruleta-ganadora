@@ -5,6 +5,7 @@ import zte from "@/assets/images/premios/zte.webp";
 import tv from "@/assets/images/premios/tv.webp";
 import headphones from "@/assets/images/premios/headphones.webp";
 import coffee from "@/assets/images/premios/coffee.webp";
+import gb from "@/assets/images/premios/gb.webp";
 import arrow from "@/assets/icons/premios/arrow-right.svg";
 import arrow_mobile from "@/assets/icons/premios/arrow-right-mobile.svg";
 
@@ -13,12 +14,12 @@ import arrow_mobile from "@/assets/icons/premios/arrow-right-mobile.svg";
 // crop = how the image sits inside that frame, in %: left, top, width, height
 const tiles = [
   { id: "p1", tone: "white", image: motorola, alt: "Celular Motorola Edge 60 Fusion", box: [48.98, 48.37, 63.01, 74.06, -0.76], crop: [0, 0, 100, 100] },
-  { id: "p2", tone: "pink", image: redmi, alt: "Celular Redmi Note 14", box: [50.18, 49.08, 62.8, 72.27, 0.88], crop: [1.04, 0, 97.92, 100] },
-  { id: "p3", tone: "white", image: zte, alt: "Celular ZTE A56 Pro", box: [50.63, 47.72, 64.11, 73.78, 0.9], crop: [0.8, 0, 97.92, 100] },
-  { id: "p4", tone: "red", title: "+GB", detail: "Adicionales" },
-  { id: "p5", tone: "pink", image: tv, alt: "Televisor Samsung QLED", box: [50.94, 49.84, 77.28, 44.59, 0.79], crop: [-4.4, -8.24, 108.8, 120] },
-  { id: "p6", tone: "white", image: headphones, alt: "Audífonos inalámbricos", box: [47.58, 51.52, 74.5, 50.85, -22], crop: [0, -9.92, 100, 123.97] },
-  { id: "p7", tone: "red", image: coffee, alt: "Cafetera", box: [50, 50, 72.36, 64.92, 2.53], crop: [-17.93, -14.94, 135.86, 127.92] },
+  { id: "p2", tone: "pink", image: headphones, alt: "Audífonos inalámbricos", box: [50.4, 49.23, 74.5, 50.85, 3.31], crop: [0, -9.92, 100, 123.97] },
+  { id: "p3", tone: "red", image: coffee, alt: "Cafetera", box: [55.19, 51.08, 75.59, 67.92, 0.81], crop: [-17.93, -14.94, 135.86, 127.92] },
+  { id: "p4", tone: "white", image: zte, alt: "Celular ZTE A56 Pro", box: [50, 50, 71.59, 82.38, 0], crop: [0.8, 0, 97.92, 100] },
+  { id: "p5", tone: "pink", image: tv, alt: "Televisor", box: [50.06, 49.98, 94.01, 54.09, 0.62], crop: [12.73, 0, 74.54, 100] },
+  { id: "p6", tone: "red", image: gb, alt: "+5GB adicionales", box: [49.93, 50, 84.03, 75.51, 1.02], crop: [0, 27.94, 100, 44.11] },
+  { id: "p7", tone: "white", image: redmi, alt: "Celular Redmi Note 13 Pro", box: [49.52, 50.03, 65.24, 76.44, 0.29], crop: [6.61, 0, 86.78, 100] },
 ];
 ---
 
@@ -28,27 +29,20 @@ const tiles = [
       {
         tiles.map((tile) => (
           <div class={`tile tile--${tile.tone}`} data-tile={tile.id}>
-            {tile.image ? (
-              <div
-                class="product"
-                style={`--bx:${tile.box[0]};--by:${tile.box[1]};--bw:${tile.box[2]};--bh:${tile.box[3]};--br:${tile.box[4]}deg`}
-              >
-                <img
-                  src={tile.image.src}
-                  width={tile.image.width}
-                  height={tile.image.height}
-                  alt={tile.alt}
-                  loading="lazy"
-                  decoding="async"
-                  style={`--il:${tile.crop[0]};--it:${tile.crop[1]};--iw:${tile.crop[2]};--ih:${tile.crop[3]}`}
-                />
-              </div>
-            ) : (
-              <>
-                <p class="tile-title">{tile.title}</p>
-                <p class="tile-detail">{tile.detail}</p>
-              </>
-            )}
+            <div
+              class="product"
+              style={`--bx:${tile.box[0]};--by:${tile.box[1]};--bw:${tile.box[2]};--bh:${tile.box[3]};--br:${tile.box[4]}deg`}
+            >
+              <img
+                src={tile.image.src}
+                width={tile.image.width}
+                height={tile.image.height}
+                alt={tile.alt}
+                loading="lazy"
+                decoding="async"
+                style={`--il:${tile.crop[0]};--it:${tile.crop[1]};--iw:${tile.crop[2]};--ih:${tile.crop[3]}`}
+              />
+            </div>
           </div>
         ))
       }
@@ -76,7 +70,7 @@ const tiles = [
       <p class="caption">
         Estos son los premios que puedes ganar según tu servicio, clic <a
           class="underline"
-          href="https://www.claro.com.pe/assets/pdf/premios-ruleta-ganadora.pdf?v=1797459854449"
+          href="https://www.claro.com.pe/assets/pdf/premios-ruleta-ganadora-2026.pdf"
           target="_blank"
           rel="noopener noreferrer">aquí</a
         >
@@ -105,7 +99,7 @@ const tiles = [
   }
   .arc {
     position: relative;
-    height: calc(296 * var(--k));
+    height: calc(312 * var(--k));
   }
 
   /* ---- Tile ---- */
@@ -134,13 +128,6 @@ const tiles = [
   .tile--red {
     background: #da291c;
     border: calc(1.424 * var(--q)) solid rgba(255, 255, 255, 0.35);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding-inline: calc(14.242 * var(--q));
-    text-align: center;
-    line-height: normal;
   }
   .product {
     position: absolute;
@@ -160,20 +147,13 @@ const tiles = [
     width: calc(var(--iw) * 1%);
     height: calc(var(--ih) * 1%);
   }
-  .tile-title {
-    font-weight: 900;
-    font-size: calc(59.493 * var(--q));
-    letter-spacing: calc(3.5696 * var(--q));
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .tile-detail {
-    margin-top: calc(-5.9 * var(--q));
-    font-weight: 900;
-    font-size: calc(16.937 * var(--q));
-    letter-spacing: calc(1.0162 * var(--q));
-    text-transform: uppercase;
-    white-space: nowrap;
+  /* Below desktop Figma tilts the headphones the other way */
+  @media (max-width: 1023px) {
+    [data-tile="p2"] .product {
+      left: calc((49.75 - var(--bw) / 2) * 1%);
+      top: calc((47.31 - var(--bh) / 2) * 1%);
+      transform: rotate(-1.22deg);
+    }
   }
 
   /* Hover: the tile lifts and grows above its neighbours */
@@ -191,13 +171,13 @@ const tiles = [
   }
 
   /* ---- Mobile positions (centre x/y in a 360px frame) ---- */
-  [data-tile="p1"] { --cx: 76.64;  --cy: 72.38;  --r: -13.28deg; --z: 7; }
-  [data-tile="p2"] { --cx: 178.88; --cy: 53.56;  --r: 0.64deg;   --z: 1; }
-  [data-tile="p3"] { --cx: 278.75; --cy: 73.74;  --r: 10.84deg;  --z: 2; }
-  [data-tile="p4"] { --cx: 49.66;  --cy: 214.66; --r: -17.32deg; --z: 3; }
-  [data-tile="p5"] { --cx: 136.87; --cy: 185.04; --r: -7.23deg;  --z: 4; }
-  [data-tile="p6"] { --cx: 229.17; --cy: 184.21; --r: 8.86deg;   --z: 5; }
-  [data-tile="p7"] { --cx: 317.03; --cy: 214.79; --r: 14.82deg;  --z: 6; }
+  [data-tile="p1"] { --cx: 91.5;   --cy: 70.06;  --r: -13.28deg; --z: 1; }
+  [data-tile="p2"] { --cx: 181.14; --cy: 57.62;  --r: 0.64deg;   --z: 2; }
+  [data-tile="p3"] { --cx: 270.06; --cy: 70.25;  --r: 12.78deg;  --z: 3; }
+  [data-tile="p4"] { --cx: 50.33;  --cy: 214.11; --r: -16.28deg; --z: 7; }
+  [data-tile="p5"] { --cx: 136.98; --cy: 185.72; --r: -5.5deg;   --z: 6; }
+  [data-tile="p6"] { --cx: 227.31; --cy: 184.16; --r: 11.05deg;  --z: 5; }
+  [data-tile="p7"] { --cx: 308.69; --cy: 213.42; --r: 17.84deg;  --z: 4; }
 
   /* ---- Copy ---- */
   .copy {
@@ -265,15 +245,15 @@ const tiles = [
       width: min(100%, 768px);
     }
     .arc {
-      height: calc(640 * var(--k));
+      height: calc(620 * var(--k));
     }
-    [data-tile="p1"] { --cx: 158.03; --cy: 160.6;  --r: -13.28deg; }
-    [data-tile="p2"] { --cx: 384.91; --cy: 118.86; --r: 0.64deg; }
-    [data-tile="p3"] { --cx: 606.52; --cy: 163.63; --r: 10.84deg; }
-    [data-tile="p4"] { --cx: 98.16;  --cy: 476.34; --r: -17.32deg; }
-    [data-tile="p5"] { --cx: 291.68; --cy: 410.6;  --r: -7.23deg; }
-    [data-tile="p6"] { --cx: 496.5;  --cy: 408.77; --r: 8.86deg; }
-    [data-tile="p7"] { --cx: 691.46; --cy: 476.62; --r: 14.82deg; }
+    [data-tile="p1"] { --cx: 191.01; --cy: 155.47; --r: -13.28deg; }
+    [data-tile="p2"] { --cx: 389.92; --cy: 127.86; --r: 0.64deg; }
+    [data-tile="p3"] { --cx: 587.22; --cy: 155.87; --r: 12.78deg; }
+    [data-tile="p4"] { --cx: 99.65;  --cy: 475.1;  --r: -16.28deg; }
+    [data-tile="p5"] { --cx: 291.93; --cy: 412.11; --r: -5.5deg; }
+    [data-tile="p6"] { --cx: 492.38; --cy: 408.65; --r: 11.05deg; }
+    [data-tile="p7"] { --cx: 672.94; --cy: 473.59; --r: 17.84deg; }
 
     .copy {
       gap: calc(27 * var(--k));
@@ -326,8 +306,8 @@ const tiles = [
     [data-tile="p3"] { --cx: 446.96;  --cy: 126.24; --r: -11deg; --z: 3; }
     [data-tile="p4"] { --cx: 623.04;  --cy: 92.57;  --r: 0deg;   --z: 4; }
     [data-tile="p5"] { --cx: 798.97;  --cy: 126.24; --r: 11deg;  --z: 3; }
-    [data-tile="p6"] { --cx: 958.75;  --cy: 219.73; --r: 22deg;  --z: 2; }
-    [data-tile="p7"] { --cx: 1079.58; --cy: 365.58; --r: 33deg;  --z: 1; }
+    [data-tile="p6"] { --cx: 958.75;  --cy: 219.73; --r: 22.6deg; --z: 2; }
+    [data-tile="p7"] { --cx: 1079.58; --cy: 365.58; --r: 33.19deg; --z: 1; }
 
     .copy {
       position: absolute;

@@ -74,6 +74,7 @@ const slots = [
               <div
                 class="item"
                 data-slot={s.slot}
+                data-tone={i % 2 ? "red" : "cream"}
                 data-nombre={s.nombre}
                 data-stock={s.stock}
                 style={`--i:${i}`}
@@ -201,13 +202,15 @@ const slots = [
     .ruleta-stage {
       position: relative;
       width: var(--W);
-      aspect-ratio: 1340 / 1361;
-      margin: 90px auto 0;
+      aspect-ratio: 1005 / 1021;
+      /* --W can exceed the container's content box on narrow screens, where
+         `auto` would pin the stage to the left: centre it explicitly. */
+      margin: 90px calc(50% - var(--W) / 2) 0;
       /* Geometry of the art (calibrated against ruleta-wheel.webp). */
-      --cx: calc(var(--u) * 49.7);
-      --cy: calc(var(--u) * 50.5);
-      --disc-r: calc(var(--u) * 38.2);
-      --hub-r: calc(var(--u) * 13.6);
+      --cx: calc(var(--u) * 49.73);
+      --cy: calc(var(--u) * 51.23);
+      --disc-r: calc(var(--u) * 38.8);
+      --hub-r: calc(var(--u) * 13.9);
       --disc-edge: calc(var(--u) * 0.5);
     }
 
@@ -262,17 +265,15 @@ const slots = [
     }
     /* Fixed layers cut out of the same art: rim, glow and hub. */
     .ruleta-art--rim,
-    .ruleta-art--glow,
     .ruleta-art--hub {
       left: 0;
       top: 0;
       width: 100%;
       z-index: 2;
     }
-    /* Rim + glow copy: visible only outside the disc. The ramp overlaps the disc
-       edge slightly so no hairline of background leaks through the seam. */
-    .ruleta-art--rim,
-    .ruleta-art--glow {
+    /* Rim copy: visible only outside the disc. The ramp overlaps the disc edge
+       slightly so no hairline of background leaks through the seam. */
+    .ruleta-art--rim {
       -webkit-mask-image: radial-gradient(
         circle at var(--cx) var(--cy),
         transparent calc(var(--disc-r) - var(--disc-edge)),
@@ -284,23 +285,30 @@ const slots = [
         #000 var(--disc-r)
       );
     }
+    /* Blurred halo (Figma "ruleta 3"): the same art, larger than the wheel, blurred
+       and blended in overlay at 50% behind it. Pure CSS, so it scales with --u. */
     .ruleta-art--glow {
-      filter: blur(6.834px);
+      z-index: 0;
+      left: calc(var(--u) * -3.22);
+      top: calc(var(--u) * -3.25);
+      width: calc(var(--u) * 106.4);
+      filter: blur(calc(var(--u) * 3.7));
       mix-blend-mode: overlay;
+      opacity: 0.5;
     }
     .ruleta-art--hub {
       z-index: 3;
       clip-path: circle(var(--hub-r) at var(--cx) var(--cy));
     }
-    /* Pointer arrow: its own asset (Figma "Flechas", 167x153 on a 670-wide wheel
-       frame), placed where the design puts it. It overhangs the rim and sits above
+    /* Pointer arrow: its own asset (Figma "Flecha roja neón brillante", 141x129 on a
+       670-wide wheel), placed where the design puts it. It overhangs the rim and sits above
        every other layer, so no masks or clip-paths are needed. */
     .ruleta-pointer {
       position: absolute;
       z-index: 4;
-      left: calc(var(--u) * 37.97);
-      top: calc(var(--u) * -7.73);
-      width: calc(var(--u) * 24.93);
+      left: calc(var(--u) * 40.21);
+      top: calc(var(--u) * -2.65);
+      width: calc(var(--u) * 21.05);
       max-width: none;
       height: auto;
       pointer-events: none;
@@ -334,12 +342,13 @@ const slots = [
       --r: 28;
       --tx: 0;
       --tilt: 0deg;
-      --pw: 16;
-      --ph: 16;
+      /* CMS art is a 645x537 (1.2:1) canvas, so every box keeps that ratio. */
+      --pw: 26;
+      --ph: 21.7;
       --lr: 17.5;
       --ltx: 0;
       --ltilt: 0deg;
-      --lf: 1.92;
+      --lf: 2.09;
 
       .item__img,
       .item__label {
@@ -363,7 +372,7 @@ const slots = [
 
       .item__label {
         width: max-content;
-        max-width: calc(var(--u) * 10.5);
+        max-width: max(calc(var(--u) * 10.5), 40px); /* keeps "COMBO 1" on one line at the 7.5px minimum size */
         text-align: center;
         text-transform: uppercase;
         text-wrap: balance;
@@ -380,68 +389,76 @@ const slots = [
           rotate(var(--ltilt)) translate(-50%, -50%);
       }
 
+      &[data-tone="red"] .item__label {
+        color: #fae8d6;
+      }
+
+      /* Values measured against the Figma wheel (slot-local frame, 1u = 1% of the
+         art width). --tilt / --ltilt are the rotations Figma applies on top of the
+         slot's own 60deg step. */
       &[data-slot="bonos"] {
-        --r: 27.26;
-        --tx: 0.47;
-        --pw: 32.09;
-        --ph: 26.72;
-        --lr: 31;
-        --lf: 3.49;
-        /* Wide enough for "ADICIONALES" on one line, so each line stays centred. */
+        /* The gift sits in the lower part of the canvas (centre ~20.9u from the wheel
+           centre, 9u tall), so its inner edge stays ~2.5u clear of the hub (13.9u). */
+        --r: 28.6;
+        --tx: 0.99;
+        --tilt: 0.49deg;
+        --pw: 37.6;
+        --ph: 31.3;
+        --lr: 29.8;
         .item__label {
-          max-width: calc(var(--u) * 24);
+          /* Narrow enough to break into "BONOS" / "ADICIONALES" (Figma), wide enough
+             for "ADICIONALES" on one line. */
+          max-width: calc(var(--u) * 15);
+          line-height: 1.5;
         }
       }
       &[data-slot="vales"] {
-        /* API art is a 200x200 PNG with a landscape TV: square box, laid across the wedge */
-        --r: 27;
-        --tx: 0;
-        --tilt: 0deg;
-        --pw: 21;
-        --ph: 21;
-        --lr: 18;
-        --ltx: 0;
-        /* "ELECTROHOGAR" is one long word: shrink so it fits the wedge. */
-        --lf: 1.42;
+        --r: 30.4;
+        --tx: -0.78;
+        --tilt: -1.15deg;
+        --pw: 26.1;
+        --ph: 21.75;
+        --lr: 22.2;
+        --ltx: 0.5;
+        --ltilt: -1.52deg;
         .item__label {
-          max-width: calc(var(--u) * 17);
-          /* lower mobile floor (default 7.5px) so the word fits the wedge at 390px */
-          font-size: max(calc(var(--u) * var(--lf)), 6px);
-          @media (max-width: 480px) {
-            font-size: 4px;
-          }
+          max-width: calc(var(--u) * 20);
         }
       }
       &[data-slot="combo2"] {
-        --r: 26.9;
-        --tx: 0.62;
-        --tilt: -120deg;
-        --pw: 17.57;
-        --ph: 21.12;
-        --lr: 16.9;
-        --ltx: -0.4;
+        /* The CMS art now ships already tilted in the slot frame, exactly as Figma
+           shows it, so no extra tilt. Content sits ~15px (canvas) below centre. */
+        --r: 29.4;
+        --tx: 0.18;
+        --tilt: 0deg;
+        --pw: 34.9;
+        --ph: 29.1;
+        --lr: 17.2;
+        --ltx: -0.8;
       }
       &[data-slot="equipos"] {
-        --r: 28.7;
-        --tx: 0.29;
-        --tilt: 120deg;
-        --pw: 14.51;
-        --ph: 20.34;
-        --lr: 20.28;
-        --ltx: 0.26;
+        --r: 30;
+        --tx: 2.8;
+        --tilt: -1.43deg;
+        --pw: 23.4;
+        --ph: 19.5;
+        --lr: 19.5;
+        --ltx: 0.45;
         --ltilt: 5.78deg;
         .item__label {
-          max-width: calc(var(--u) * 11.5);
+          max-width: calc(var(--u) * 16);
+          line-height: 1.2;
         }
       }
       &[data-slot="combo1"] {
-        --r: 26.6;
-        --tx: -0.62;
-        --tilt: 60deg;
-        --pw: 18.39;
-        --ph: 16.05;
-        --lr: 17.78;
-        --ltx: -0.2;
+        /* CMS art ships in the slot frame already (cup left, mouse right), as in Figma. */
+        --r: 27.6;
+        --tx: -0.5;
+        --tilt: 0deg;
+        --pw: 27.5;
+        --ph: 22.9;
+        --lr: 17.8;
+        --ltx: -0.75;
       }
     }
     .legal {
@@ -532,17 +549,17 @@ const slots = [
   }
 
 
-  /* The arrow overhangs the stage by 7.73u, so the top margin must scale with it
+  /* The arrow/halo overhang the stage by ~3.3u, so the top margin must scale with it
      or the arrow runs into the button on narrow screens. */
   @media (max-width: 660px) {
     section.ruletaGanadora .ruleta-stage {
-      margin-top: calc(var(--u) * 7.73 + 24px);
+      margin-top: calc(var(--u) * 3.3 + 24px);
     }
   }
 
   @media (max-width: 500px) {
     section.ruletaGanadora .ruleta-stage {
-      margin-top: calc(var(--u) * 7.73 + 20px);
+      margin-top: calc(var(--u) * 3.3 + 20px);
     }
 
     section.ruletaGanadora .contentRuleta {
